@@ -1,0 +1,408 @@
+// 👑 Identidad Cromática de G Gloss
+$primary-pink: #FF309A;       // Tu rosa vibrante identitario corporativo
+$pink-gradient-end: #D41B79;  // Variación profunda sutil para el degradado del botón
+$bg-light-ambient: #fdfafb;   
+$card-white: #ffffff;
+$text-dark: #110d0f;          // Negro cosmético profundo
+$text-medium: #4e4448;        
+$text-muted: #a3959a;         
+$border-refining: #fbebf1;    
+$focus-shadow-glow: rgba(255, 48, 154, 0.18);
+
+.luxury-login-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: $bg-light-ambient;
+  overflow-y: auto;
+}
+
+// ✨ ILUMINACIÓN DIFUSA Y PROFUNDIDAD DE FONDO
+.luxury-ambient-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+
+  .ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(160px);
+    opacity: 0.35;
+  }
+
+  .glow-pink {
+    top: -15%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 48, 154, 0.25) 0%, transparent 70%);
+  }
+
+  .glow-peach {
+    bottom: -10%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.4) 0%, transparent 70%);
+  }
+}
+
+// 🎛️ ENCAPSULADOR DE LA TARJETA
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+  position: relative;
+  z-index: 10;
+  animation: fadeInForm 0.6s ease-out;
+}
+
+// 🎴 LA TARJETA FLOTANTE (Efecto Elevado Premium)
+.login-card {
+  display: flex;
+  width: 1080px;
+  height: 680px;
+  min-height: 680px;
+  background-color: $card-white;
+  border-radius: 32px;
+  border: 1px solid rgba($border-refining, 0.6);
+  box-shadow: 0 30px 70px -15px rgba(255, 48, 154, 0.07),
+              0 15px 35px -10px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+// 🎠 SECCIÓN IZQUIERDA: CARRUSEL CON CAMBIO EN FADE & KEN BURNS
+.image-section {
+  position: relative;
+  width: 45%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: #110d0f;
+  display: block;
+
+  .image-soft-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 0%, rgba(255, 255, 255, 0) 85%, #ffffff 100%);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+
+    &.active {
+      opacity: 1 !important;
+      visibility: visible !important;
+      z-index: 2;
+
+      .carousel-img {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  .carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block !important;
+    transition: transform 5s linear;
+  }
+
+  .brand-badge {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-dark;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .carousel-indicators {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        background: #ffffff;
+        width: 22px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+// 📝 SECCIÓN DERECHA: FORMULARIO PREMIUM Y JERARQUÍA TIPOGRÁFICA
+.form-section {
+  width: 55%;
+  padding: 60px 75px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: column;
+
+  .logo-container {
+    margin-bottom: 12px;
+    
+    .main-logo {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+
+  .main-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: $text-dark;
+    letter-spacing: -0.8px;
+    margin: 0;
+  }
+
+  .main-subtitle {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: $primary-pink;
+    letter-spacing: 4px;
+    margin: 6px 0 0 0;
+  }
+}
+
+.gloss-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .welcome-message {
+    margin-bottom: 4px;
+
+    .form-prompt {
+      font-size: 21px;
+      font-weight: 600;
+      color: $text-dark;
+      margin: 0;
+    }
+
+    .form-instruction {
+      font-size: 13.5px;
+      color: $text-medium;
+      margin: 6px 0 0 0;
+      line-height: 1.4;
+    }
+  }
+}
+
+// 🔲 ENTRADAS DE TEXTO REFINADAS
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .custom-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $text-medium;
+  }
+
+  .forgot-password-link {
+    font-size: 12.5px;
+    color: $primary-pink;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $pink-gradient-end;
+    }
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .field-icon {
+    position: absolute;
+    left: 18px;
+    font-size: 21px;
+    color: $text-muted;
+    transition: color 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+
+  .premium-input {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px 0 52px;
+    background-color: #fff9fb;
+    border: 1px solid rgba($border-refining, 0.9);
+    border-radius: 16px;
+    font-size: 14.5px;
+    color: $text-dark;
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    &::placeholder {
+      color: rgba($text-muted, 0.65);
+    }
+
+    &:focus {
+      background-color: #ffffff;
+      border-color: $primary-pink;
+      box-shadow: 0 0 0 4px $focus-shadow-glow, 0 6px 16px rgba(255, 48, 154, 0.03);
+      
+      ~ .field-icon {
+        color: $primary-pink;
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+// 🚀 BOTÓN CORPORATIVO IMPACTANTE (#FF309A)
+.premium-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  background: linear-gradient(135deg, $primary-pink 0%, $pink-gradient-end 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -5px rgba(255, 48, 154, 0.38);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  .btn-arrow {
+    font-size: 19px;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -4px rgba(255, 48, 154, 0.48);
+    background: linear-gradient(135deg, #ff4fa7 0%, $primary-pink 100%);
+
+    .btn-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 16px rgba(255, 48, 154, 0.3);
+  }
+}
+
+.form-footer-detail {
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba($border-refining, 0.6);
+  padding-top: 22px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes fadeInForm {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 📱 RESPONSIVIDAD ESTRICTA
+@media (max-width: 992px) {
+  .login-card {
+    width: 550px;
+    height: auto;
+    min-height: auto;
+  }
+  .image-section {
+    display: none;
+  }
+  .form-section {
+    width: 100%;
+    padding: 50px 45px;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-wrapper {
+    padding: 16px;
+  }
+  .login-card {
+    border-radius: 24px;
+  }
+  .form-section {
+    padding: 40px 24px;
+  }
+}

@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.luxury-staff-container {
+  padding: 40px; background: #FAFAFC; min-height: 100vh; font-family: 'Poppins', sans-serif;
+}
+
+// 🌸 HEADER PRINCIPAL DE ALTA GAMA
+.staff-luxury-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px;
+  .micro-brand-tag { font-size: 10px; font-weight: 800; color: #FF309A; letter-spacing: 1.5px; text-transform: uppercase; }
+  h1 { font-size: 32px; font-weight: 800; color: #1C191A; margin: 4px 0 0; letter-spacing: -0.5px; }
+  p { color: #A38591; font-size: 13.5px; margin: 6px 0 0; }
+
+  .btn-create-staff {
+    background: #FF309A; color: white; border: none; padding: 12px 22px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 48, 154, 0.2); transition: all 0.25s ease;
+    &:hover { background: #E62285; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 48, 154, 0.3); }
+  }
+}
+
+// 📊 KPI STRIPE
+.kpi-staff-stripe {
+  display: flex; gap: 14px; margin-bottom: 32px; overflow-x: auto; padding-bottom: 8px;
+  
+  .kpi-card {
+    background: #FFFFFF; border: 1px solid #FFF1F5; padding: 14px 18px; border-radius: 16px;
+    display: flex; align-items: center; gap: 14px; min-width: 175px; flex: 1;
+    box-shadow: 0 4px 12px rgba(28,25,26,0.01); transition: all 0.25s;
+
+    .kpi-icon-box {
+      width: 38px; height: 38px; background: #FAFAFC; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: #A38591;
+    }
+    .kpi-meta {
+      display: flex; flex-direction: column;
+      .kpi-num { font-size: 18px; font-weight: 800; color: #1C191A; line-height: 1.2; }
+      .kpi-lbl { font-size: 11px; font-weight: 600; color: #A38591; white-space: nowrap; }
+    }
+
+    &.role-admin .kpi-icon-box { background: #FFF0F5; color: #FF309A; }
+    &.role-vendedor .kpi-icon-box { background: #F3EFEF; color: #A29BFE; }
+    &.role-cajero .kpi-icon-box { background: #E8F7FF; color: #3498DB; }
+    &.status-act .kpi-icon-box { background: #E6F9ED; color: #2ECC71; }
+    &.status-susp .kpi-icon-box { background: #FFF0F2; color: #E74C3C; }
+  }
+}
+
+// 🎛️ FILTROS AVANZADOS
+.staff-filter-bar {
+  background: white; border: 1px solid #FFF1F5; border-radius: 20px; padding: 16px;
+  display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+
+  @media(min-width: 992px) { flex-direction: row; align-items: center; justify-content: space-between; }
+
+  .search-box-luxury {
+    background: #FAFAFC; border: 1px solid #FFF1F5; border-radius: 30px; height: 44px;
+    display: flex; align-items: center; padding: 0 16px; width: 100%; max-width: 420px;
+    
+    ion-icon { color: #A38591; font-size: 18px; margin-right: 10px; }
+    input { border: none; outline: none; background: transparent; width: 100%; font-size: 13px; font-weight: 500; color: #1C191A; }
+  }
+
+  .filters-dropdown-group {
+    display: flex; flex-wrap: wrap; gap: 12px; width: 100%; justify-content: flex-end;
+    
+    .select-wrapper {
+      display: flex; flex-direction: column; gap: 4px;
+      label { font-size: 10px; font-weight: 700; color: #A38591; text-transform: uppercase; letter-spacing: 0.5px; padding-left: 4px; }
+      select {
+        background: white; border: 1px solid #FFF1F5; border-radius: 12px; height: 38px;
+        padding: 0 14px; font-size: 12px; font-weight: 600; color: #4A4346; outline: none; cursor: pointer;
+        transition: all 0.2s; &:focus { border-color: #FF309A; }
+      }
+    }
+  }
+}
+
+// 📋 CUERPO DE TABLA TRANSACCIONAL
+.luxury-table-wrapper { background: white; border: 1px solid #FFF1F5; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.01); }
+
+.staff-table-header {
+  display: flex; background: #FAFAFC; padding: 16px 24px; border-bottom: 1px solid #FFF1F5;
+  .th-col { font-size: 11px; font-weight: 700; color: #A38591; text-transform: uppercase; letter-spacing: 0.5px; }
+}
+
+.staff-row-item {
+  display: flex; align-items: center; padding: 18px 24px; border-bottom: 1px solid #FFF1F5;
+  transition: all 0.2s ease; &:hover { background: #FFFDFE; transform: scale(1.002); }
+}
+
+.col-identity { flex: 2; display: flex; align-items: center; gap: 14px; min-width: 260px; }
+.col-credentials { flex: 1.8; min-width: 200px; }
+.col-role { flex: 1.2; min-width: 140px; }
+.col-hq { flex: 1.2; min-width: 140px; }
+.col-logs { flex: 2; min-width: 230px; }
+.col-state { flex: 1.2; min-width: 130px; }
+.col-actions { width: 60px; display: flex; justify-content: flex-end; }
+
+.avatar-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; box-shadow: inset 0 -2px 6px rgba(0,0,0,0.05); }
+.identity-meta {
+  display: flex; flex-direction: column;
+  h4 { font-size: 14.5px; font-weight: 700; color: #1C191A; margin: 0; }
+  span { font-size: 11px; color: #A38591; font-weight: 500; }
+}
+
+// ✨ AJUSTE DEL TEXTO DEL CORREO CORPORATIVO
+.email-display-wrapper {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 210px;
+  ion-icon { color: #C2B4B9; font-size: 16px; flex-shrink: 0; }
+  .user-email-text { font-size: 13px; color: #4A4346; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.sub-meta-icon {
+  display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4346; font-weight: 500;
+  ion-icon { color: #C2B4B9; font-size: 15px; }
+}
+
+.log-row-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #6D6265; margin: 2px 0; ion-icon { color: #D6CBD0; } }
+
+// 🏷️ BADGES CROMÁTICOS
+.badge-role {
+  display: inline-flex; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
+  &.role-administrador { background: #FFF0F6; color: #FF309A; }
+  &.role-vendedor { background: #F3EFEF; color: #A29BFE; }
+  &.role-cajero { background: #E8F7FF; color: #3498DB; }
+  &.role-supervisor { background: #F3E8FF; color: #9B59B6; }
+}
+
+.badge-status {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 700;
+  .status-indicator-dot { width: 6px; height: 6px; border-radius: 50%; }
+  &.status-activo { background: #E6F9ED; color: #2ECC71; .status-indicator-dot { background: #2ECC71; } }
+  &.status-suspendido { background: #FFF0F2; color: #E74C3C; .status-indicator-dot { background: #E74C3C; } }
+  &.status-inactivo { background: #F1F2F6; color: #7F8C8D; .status-indicator-dot { background: #7F8C8D; } }
+}
+
+// 🎛️ ACCIONES DESPLEGABLES CON MENÚ CONTEXTUAL
+.dropdown-action-wrapper {
+  position: relative;
+  .btn-dots-trigger { background: none; border: none; font-size: 18px; color: #A38591; cursor: pointer; padding: 6px; border-radius: 50%; transition: background 0.2s; &:hover { background: #FAFAFC; } }
+}
+
+.dropdown-staff-menu {
+  position: absolute; right: 0; top: 34px; background: white; border: 1px solid #FFF1F5; border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(28,25,26,0.08); z-index: 99; min-width: 180px; padding: 6px;
+  
+  button {
+    width: 100%; background: none; border: none; text-align: left; padding: 9px 12px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 8px; color: #4A4346; transition: all 0.2s;
+    &:hover { background: #FFF0F6; color: #FF309A; }
+    &.delete-action:hover { background: #FFF0F2; color: #E74C3C; }
+  }
+}
+
+// 🛡️ ELEMENTO DE ADVERTENCIA PARA USUARIOS GENERALES
+.permisos-bloqueados-tag {
+  display: flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 11px;
+  font-weight: 600; color: #A38591; background: #FAFAFC; border-radius: 8px; margin-top: 4px;
+  ion-icon { color: #FF309A; font-size: 14px; }
+}
+
+.banner-read-only {
+  display: flex; align-items: center; gap: 8px; padding: 12px; background: #FFF0F2;
+  border-radius: 12px; font-size: 12px; font-weight: 600; color: #E74C3C; margin-bottom: 20px;
+  ion-icon { font-size: 16px; }
+}
+
+// 🌟 MODAL ESTILO COSMÉTICO DE LUJO
+.modal-overlay-luxury {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(28, 25, 26, 0.35);
+  backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;
+}
+
+.modal-card-luxury {
+  background: white; border-radius: 24px; width: 560px; max-width: 92%; box-shadow: 0 20px 50px rgba(0,0,0,0.1); overflow: hidden;
+}
+
+.modal-lux-header {
+  background: #FFF5F8; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #FFF1F5;
+  .modal-title-context h2 { font-size: 18px; font-weight: 700; color: #1C191A; margin: 2px 0 0; }
+  .close-lux-btn { background: none; border: none; font-size: 18px; color: #A38591; cursor: pointer; &:hover { color: #FF309A; } }
+}
+
+.modal-lux-body {
+  padding: 26px;
+  .form-grid-luxury {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px;
+    .input-lux-group {
+      display: flex; flex-direction: column; gap: 6px;
+      &.span-2 { grid-column: span 2; }
+      
+      label { font-size: 11px; font-weight: 700; color: #A38591; text-transform: uppercase; letter-spacing: 0.3px; }
+      input, select {
+        background: #FAFAFC; border: 1px solid #FFF1F5; border-radius: 12px; height: 42px; padding: 0 14px;
+        font-size: 13px; font-weight: 500; color: #1C191A; outline: none; transition: all 0.2s;
+        &:focus { border-color: #FF309A; background: white; box-shadow: 0 0 0 3px rgba(255, 48, 154, 0.05); }
+        &:disabled { opacity: 0.65; background: #EFEFEF; cursor: not-allowed; border-color: #DDD; }
+      }
+    }
+  }
+}
+
+.modal-lux-footer {
+  display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid #FFF1F5; padding-top: 18px;
+  
+  .btn-lux-cancel { background: #FAFAFC; border: 1px solid #FFF1F5; padding: 10px 18px; border-radius: 30px; font-size: 12.5px; font-weight: 600; color: #A38591; cursor: pointer; &:hover { background: #F1F2F6; } }
+  .btn-lux-save { background: #FF309A; color: white; border: none; padding: 10px 22px; border-radius: 30px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.2s; &:hover { background: #E62285; } }
+}
+
+.animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.staff-empty-state { text-align: center; padding: 50px 20px; .icon { font-size: 28px; } h3 { font-size: 14.5px; color: #A38591; font-weight: 500; margin-top: 10px; } }

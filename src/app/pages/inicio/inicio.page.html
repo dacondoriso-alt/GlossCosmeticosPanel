@@ -1,0 +1,281 @@
+<ion-content [fullscreen]="true">
+  <div class="luxury-dashboard-wrapper">
+    
+    <header class="luxury-header">
+      <div class="welcome-block">
+        <h1>{{ saludoHora }} {{ usuarioActivo?.nombre || 'Administradora' }}! 👋</h1>
+        <p>Desde aquí puedes monitorear y gestionar el rendimiento estratégico de tu tienda.</p>
+      </div>
+      <div class="header-metadata">
+        <div class="meta-pill date-pill">
+          <ion-icon [icon]="calendarOutline"></ion-icon>
+          <span>{{ fechaFormateada | titlecase }}</span>
+        </div>
+        <div class="meta-pill connection-pill" [class.offline]="!firebaseOnline">
+          <span class="live-pulse"></span>
+          <ion-icon [icon]="wifiOutline"></ion-icon>
+          <span>{{ firebaseOnline ? 'Firebase En Vivo' : 'Sin Conexión' }}</span>
+        </div>
+        <div class="period-selector">
+          <button (click)="cambiarPeriodo('dia')" [class.active]="periodo === 'dia'">Día</button>
+          <button (click)="cambiarPeriodo('mes')" [class.active]="periodo === 'mes'">Mes</button>
+          <button (click)="cambiarPeriodo('año')" [class.active]="periodo === 'año'">Año</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="luxury-kpi-grid">
+      <div class="luxury-card kpi">
+        <div class="kpi-icon-box"><ion-icon [icon]="walletOutline"></ion-icon></div>
+        <div class="kpi-details">
+          <span class="kpi-label">Ventas del Mes</span>
+          <h2>{{ ventaTotal | currency:'PEN':'S/ ' }}</h2>
+          <span class="kpi-trend up">↑ 12.4% vs period. ant.</span>
+        </div>
+      </div>
+
+      <div class="luxury-card kpi">
+        <div class="kpi-icon-box"><ion-icon [icon]="cartOutline"></ion-icon></div>
+        <div class="kpi-details">
+          <span class="kpi-label">Pedidos Pendientes</span>
+          <h2>{{ pedidosNuevos }} u.</h2>
+          <span class="kpi-trend up">Por preparar</span>
+        </div>
+      </div>
+
+      <div class="luxury-card kpi" [class.alert]="stockCritico > 0">
+        <div class="kpi-icon-box"><ion-icon [icon]="alertCircleOutline"></ion-icon></div>
+        <div class="kpi-details">
+          <span class="kpi-label">Stock Crítico</span>
+          <h2>{{ stockCritico }} items</h2>
+          <span class="kpi-trend down">Pocas unidades</span>
+        </div>
+      </div>
+
+      <div class="luxury-card kpi">
+        <div class="kpi-icon-box"><ion-icon [icon]="peopleOutline"></ion-icon></div>
+        <div class="kpi-details">
+          <span class="kpi-label">Clientes VIP</span>
+          <h2>{{ usuariosActivos }}</h2>
+          <span class="kpi-trend up">Registrados</span>
+        </div>
+      </div>
+
+      <div class="luxury-card kpi-total-prod">
+        <div class="kpi-icon-box"><ion-icon [icon]="sparklesOutline"></ion-icon></div>
+        <div class="kpi-details">
+          <span class="kpi-label">Total Productos</span>
+          <h2>{{ totalProductos }}</h2>
+          <span class="kpi-trend standard">Catálogo G Gloss</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-charts-row">
+      <div class="luxury-card chart-main">
+        <div class="card-header-group">
+          <h3>Tendencia de Ingresos</h3>
+          <span class="subtitle">Análisis del rendimiento financiero actual ({{ periodo | titlecase }})</span>
+        </div>
+        <div class="canvas-container">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+      <div class="luxury-card chart-secondary">
+        <div class="card-header-group">
+          <h3>Ventas por Categoría</h3>
+          <span class="subtitle">Distribución del mes</span>
+        </div>
+        <div class="canvas-container small">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-details-row">
+      
+      <div class="luxury-card table-container">
+        <div class="card-header-group">
+          <h3>Últimos Pedidos</h3>
+          <span class="subtitle">Monitoreo transaccional en tiempo real</span>
+        </div>
+        <table class="premium-table">
+          <thead>
+            <tr>
+              <th>N° Pedido</th>
+              <th>Cliente</th>
+              <th>Estado</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of ultimosPedidos">
+              <td><strong>#{{ p.numero }}</strong></td>
+              <td>{{ p.cliente }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="p.estado.toLowerCase()">{{ p.estado }}</span>
+              </td>
+              <td>{{ p.monto | currency:'PEN':'S/ ' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="side-widgets">
+        
+        <div class="luxury-card widget alert-widget">
+          <h3>⚠️ Alerta Stock Crítico</h3>
+          <div class="critical-item" *ngFor="let prod of productosStockCritico">
+            <div class="product-preview">
+              <div class="img-placeholder-cosmetic">💄</div>
+              <div class="prod-text">
+  <strong>{{ prod.nombre }}</strong>
+  <span>Micaela: {{ prod.stockMicaela || 0 }} u. | Pascana: {{ prod.stockPascana || 0 }} u.</span>
+</div>
+            </div>
+            <span class="stock-badge action-needed">
+  {{ prod.stock == 0 ? '🚫 AGOTADO' : prod.stock + ' u. restantes' }}
+</span>
+          </div>
+          <div *ngIf="productosStockCritico.length === 0" class="empty-state-text">
+            Todo el inventario se encuentra en niveles óptimos.
+          </div>
+        </div>
+
+        <div class="luxury-card widget highlighted-widget">
+          <h3>⭐ Productos Destacados (Best Sellers)</h3>
+          <div class="critical-item" *ngFor="let item of productosMasVendidos">
+            <div class="product-preview">
+              <img [src]="item.imagen" alt="Top Product" (error)="item.imagen = 'assets/img/logo.png'">
+              <div class="prod-text">
+                <strong>{{ item.nombre }}</strong>
+                <span>{{ item.vendidos }} unidades vendidas</span>
+              </div>
+            </div>
+            <span class="growth-label">+{{ item.crecimiento }}%</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <section class="coupons-luxury-module">
+      <div class="module-main-header">
+        <div class="title-area">
+          <div class="icon-indicator"><ion-icon [icon]="pricetagOutline"></ion-icon></div>
+          <div>
+            <h2>Módulo de Promociones y Cupones</h2>
+            <p>Métricas comerciales de tus cupones activos directamente vinculados a Firestore.</p>
+          </div>
+        </div>
+        <button class="gloss-action-btn" (click)="setOpenModal(true)">
+          <ion-icon [icon]="addOutline"></ion-icon>
+          <span>Crear Nuevo Cupón</span>
+        </button>
+      </div>
+
+      <div class="coupons-layout-grid">
+        
+        <div class="luxury-card inner-coupons-manager">
+          <h3>Estadísticas de Cupones</h3>
+          <div class="coupon-stats-summary">
+            <div class="c-stat active">
+              <span class="num">{{ cuponesActivosCount }}</span>
+              <span class="lbl">Activos</span>
+            </div>
+            <div class="c-stat expired">
+              <span class="num">{{ cuponesExpiradosCount }}</span>
+              <span class="lbl">Inactivos / Expirados</span>
+            </div>
+            <div class="c-stat average">
+              <span class="num">{{ descuentoPromedio }}%</span>
+              <span class="lbl">Descuento Promedio</span>
+            </div>
+          </div>
+
+          <h4 class="section-micro-title">Últimos códigos registrados</h4>
+          <div class="micro-coupons-list">
+            <div class="micro-coupon-row" *ngFor="let item of listaCupones">
+              <div class="code-info-group">
+                <span class="ticket-emoji">🎟️</span>
+                <div>
+                  <span class="code-badge">{{ item.codigo }}</span>
+                  <small class="exp-subtext">Expira: {{ item.fechaExpiracion }}</small>
+                </div>
+              </div>
+              <div class="desc-val">{{ item.porcentaje }}% OFF</div>
+              
+              <div class="actions-pill-group">
+                <span class="pill-status toggleable" [class.on]="item.activo" (click)="alternarEstadoCupon(item)">
+                  {{ item.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+                <button class="delete-coupon-btn" (click)="eliminarCuponFirebase(item.codigo)" title="Eliminar cupón">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="luxury-card premium-pink-gradient">
+          <div class="featured-badge">🎟️ PROMOCIÓN DESTACADA</div>
+          <h3 class="featured-code">{{ cuponDestacado ? cuponDestacado.codigo : 'GLOSS20' }}</h3>
+          <p class="featured-desc">Este cupón representa la campaña activa con mayor porcentaje de descuento este mes ({{ cuponDestacado ? cuponDestacado.porcentaje : 20 }}% de descuento total).</p>
+          
+          <div class="progress-container-gloss">
+            <div class="progress-header">
+              <span>Válido hasta: {{ cuponDestacado ? cuponDestacado.fechaExpiracion : '30 de Junio, 2026' }}</span>
+              <span>Vence pronto</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="setOpenModal(false)" class="premium-gloss-modal">
+  <ng-template>
+    <div class="modal-luxury-content">
+      <header class="modal-header">
+        <h3>✨ Nueva Promoción Premium</h3>
+        <button class="close-modal-btn" (click)="setOpenModal(false)">
+          <ion-icon [icon]="closeOutline"></ion-icon>
+        </button>
+      </header>
+
+      <p class="modal-intro">Registra un nuevo código de descuento directamente en tu colección de Firebase.</p>
+
+      <div class="gloss-form-group">
+        <label>Código del Cupón</label>
+        <input type="text" [(ngModel)]="nuevoCodigo" placeholder="Ej: GLOSS20" class="luxury-input"/>
+      </div>
+
+      <div class="gloss-form-group">
+        <label>Porcentaje de Descuento (%)</label>
+        <input type="number" [(ngModel)]="nuevoPorcentaje" placeholder="20" class="luxury-input"/>
+      </div>
+
+      <div class="gloss-form-group">
+        <label>📅 Fecha de Expiración</label>
+        <input type="date" [(ngModel)]="nuevaFechaExpiracion" class="luxury-input"/>
+      </div>
+
+      <div class="gloss-form-toggle">
+        <label for="chk-activo">Activar de inmediato</label>
+        <input type="checkbox" id="chk-activo" [(ngModel)]="nuevoActivo" class="luxury-checkbox" />
+      </div>
+
+      <div class="modal-actions-row">
+        <button class="gloss-cancel-btn" (click)="setOpenModal(false)">Cancelar</button>
+        <button class="gloss-submit-btn" (click)="guardarCuponFirebase()">Guardar en Firebase</button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>

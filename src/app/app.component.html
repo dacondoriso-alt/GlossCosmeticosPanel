@@ -1,0 +1,13 @@
+<ion-app>
+  <div style="display: flex; width: 100vw; height: 100vh; overflow: hidden;">
+    
+    @if (mostrarSidebar) {
+      <app-sidebar></app-sidebar>
+    }
+
+    <main style="flex: 1; height: 100%; position: relative; overflow-y: auto;">
+      <ion-router-outlet></ion-router-outlet>
+    </main>
+
+  </div>
+</ion-app>

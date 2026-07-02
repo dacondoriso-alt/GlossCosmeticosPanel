@@ -1,0 +1,292 @@
+<ion-content [fullscreen]="true">
+  <div class="luxury-staff-container">
+
+    <header class="staff-luxury-header">
+      <div class="title-area">
+        <span class="micro-brand-tag">G GLOSS COSMETICS • SISTEMA CENTRAL</span>
+        <h1>Personal Autorizado</h1>
+        <p>Control de accesos corporativos, perfiles operacionales de personal y auditoría interna.</p>
+      </div>
+      
+      @if (esAdministrador()) {
+        <button class="btn-create-staff" (click)="abrirModalNuevo()">
+          <ion-icon name="person-add-outline"></ion-icon> Registrar Personal
+        </button>
+      }
+    </header>
+
+    <div class="kpi-staff-stripe">
+      <div class="kpi-card">
+        <div class="kpi-icon-box"><ion-icon name="people-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalEmpleados }}</span>
+          <span class="kpi-lbl">Total Empleados</span>
+        </div>
+      </div>
+      <div class="kpi-card role-admin">
+        <div class="kpi-icon-box"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalAdmins }}</span>
+          <span class="kpi-lbl">Administradores</span>
+        </div>
+      </div>
+      <div class="kpi-card role-vendedor">
+        <div class="kpi-icon-box"><ion-icon name="storefront-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalVendedores }}</span>
+          <span class="kpi-lbl">Vendedores</span>
+        </div>
+      </div>
+      <div class="kpi-card role-cajero">
+        <div class="kpi-icon-box"><ion-icon name="wallet-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalCajeros }}</span>
+          <span class="kpi-lbl">Cajeros</span>
+        </div>
+      </div>
+      <div class="kpi-card status-act">
+        <div class="kpi-icon-box"><ion-icon name="toggle-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalActivos }}</span>
+          <span class="kpi-lbl">Personal Activo</span>
+        </div>
+      </div>
+      <div class="kpi-card status-susp">
+        <div class="kpi-icon-box"><ion-icon name="shield-half-outline"></ion-icon></div>
+        <div class="kpi-meta">
+          <span class="kpi-num">{{ totalSuspendidos }}</span>
+          <span class="kpi-lbl">Suspendidos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-filter-bar">
+      <div class="search-box-luxury">
+        <ion-icon name="search-outline"></ion-icon>
+        <input type="text" placeholder="Buscar por nombre, correo, rol o sede..." [(ngModel)]="busqueda" />
+      </div>
+      
+      <div class="filters-dropdown-group">
+        <div class="select-wrapper">
+          <label>Sede</label>
+          <select [(ngModel)]="filtroSede">
+            <option value="Todas">Todas las Sedes</option>
+            <option value="Micaela">Sede Micaela</option>
+            <option value="Pascana">Sede Pascana</option>
+          </select>
+        </div>
+
+        <div class="select-wrapper">
+          <label>Rol</label>
+          <select [(ngModel)]="filtroRol">
+            <option value="Todos">Todos los Roles</option>
+            <option value="Administrador">Administradores</option>
+            <option value="Vendedor">Vendedores</option>
+            <option value="Cajero">Cajeros</option>
+          </select>
+        </div>
+
+        <div class="select-wrapper">
+          <label>Estado</label>
+          <select [(ngModel)]="filtroEstado">
+            <option value="Todos">Todos los Estados</option>
+            <option value="Activo">Activos</option>
+            <option value="Suspendido">Suspendidos</option>
+            <option value="Inactivo">Inactivos</option>
+          </select>
+        </div>
+
+        <div class="select-wrapper">
+          <label>Ordenar Por</label>
+          <select [(ngModel)]="ordenPor">
+            <option value="nombre">Nombre (A-Z)</option>
+            <option value="ultimoAcceso">Último Acceso</option>
+            <option value="reciente">Más Reciente</option>
+            <option value="antiguo">Más Antiguo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="luxury-table-wrapper">
+      <div class="staff-table-header">
+        <div class="th-col col-identity">Identidad / Empleado</div>
+        <div class="th-col col-credentials">Credenciales</div>
+        <div class="th-col col-role">Rol Asignado</div>
+        <div class="th-col col-hq">Sede</div>
+        <div class="th-col col-logs">Última Actividad / Acceso</div>
+        <div class="th-col col-state">Estado</div>
+        <div class="th-col col-actions">Acciones</div>
+      </div>
+
+      <div class="staff-table-body">
+        @for (usuario of usuariosFiltrados; track usuario.id) {
+          <div class="staff-row-item">
+            
+            <div class="th-col col-identity">
+              <div class="avatar-circle" [style.background]="obtenerColorFondoAvatar(usuario.nombre)">
+                {{ obtenerIniciales(usuario.nombre) }}
+              </div>
+              <div class="identity-meta">
+                <h4>{{ usuario.nombre || 'Personal sin nombre' }}</h4>
+                <span>ID: #{{ usuario.id.substring(0,6).toUpperCase() }}</span>
+              </div>
+            </div>
+
+            <div class="th-col col-credentials">
+              <div class="email-display-wrapper">
+                <ion-icon name="mail-outline"></ion-icon> 
+                <span class="user-email-text">{{ usuario.correo || usuario.email || 'Sin correo' }}</span>
+              </div>
+            </div>
+
+            <div class="th-col col-role">
+              <span class="badge-role" [ngClass]="'role-' + usuario.rol?.toLowerCase()">
+                {{ usuario.rol }}
+              </span>
+            </div>
+
+            <div class="th-col col-hq">
+              <div class="sub-meta-icon">
+                <ion-icon name="location-outline"></ion-icon> <span>Sede {{ usuario.sede || 'Micaela' }}</span>
+              </div>
+            </div>
+
+            <div class="th-col col-logs">
+              <div class="log-row-meta"><ion-icon name="options-outline"></ion-icon> <span>Actividad: {{ usuario.ultimaActividad || 'Hace poco' }}</span></div>
+              <div class="log-row-meta"><ion-icon name="time-outline"></ion-icon> <span>Acceso: {{ usuario.ultimoAcceso || 'Hoy' }}</span></div>
+            </div>
+
+            <div class="th-col col-state">
+              <span class="badge-status" [ngClass]="'status-' + usuario.estado?.toLowerCase()">
+                <span class="status-indicator-dot"></span>
+                {{ usuario.estado || 'Activo' }}
+              </span>
+            </div>
+
+            <div class="th-col col-actions">
+              <div class="dropdown-action-wrapper">
+                <button class="btn-dots-trigger" (click)="toggleMenuAcciones(usuario.id)">
+                  <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+                </button>
+
+               @if (menuAbiertoId === usuario.id) {
+  <div class="dropdown-staff-menu">
+    <button (click)="abrirModalEditar(usuario)" title="Ver toda la ficha del empleado">
+      <ion-icon name="eye-outline"></ion-icon> Ver Información
+    </button>
+
+    @if (esAdministrador()) {
+      <button (click)="abrirModalEditar(usuario)" title="Modificar permisos operacionales">
+        <ion-icon name="create-outline"></ion-icon> Modificar Permisos
+      </button>
+      <button (click)="cambiarEstadoRapido(usuario)" title="Suspender o reactivar credenciales">
+        <ion-icon name="lock-closed-outline"></ion-icon> 
+        {{ usuario.estado === 'Activo' ? 'Suspender Cuenta' : 'Reactivar Cuenta' }}
+      </button>
+      <button class="delete-action" (click)="eliminarUsuario(usuario.id)" title="Dar de baja permanente">
+        <ion-icon name="trash-outline"></ion-icon> Eliminar Miembro
+      </button>
+    } @else {
+      <div class="permisos-bloqueados-tag">
+        <ion-icon name="shield-half-outline"></ion-icon> Acciones restringidas
+      </div>
+    }
+  </div>
+}
+              </div>
+            </div>
+
+          </div>
+        } @empty {
+          <div class="staff-empty-state">
+            <span class="icon">💄</span>
+            <h3>No se encontraron miembros del personal bajo estos filtros.</h3>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (modalVisible) {
+      <div class="modal-overlay-luxury" (click)="modalVisible = false">
+        <div class="modal-card-luxury animate-slide-up" (click)="$event.stopPropagation()">
+          
+          <header class="modal-lux-header">
+            <div class="modal-title-context">
+              <span class="micro-brand-tag">G GLOSS • GESTIÓN DE SEGURIDAD</span>
+              <h2>{{ modoEdicion ? 'Ficha Operacional de Personal' : 'Inscribir Nuevo Empleado' }}</h2>
+            </div>
+            <button class="close-lux-btn" (click)="modalVisible = false">✕</button>
+          </header>
+
+          <form (ngSubmit)="guardarUsuario()" class="modal-lux-body">
+            
+            @if(!esAdministrador()) {
+              <div class="banner-read-only">
+                <ion-icon name="shield-half-outline"></ion-icon> Modo Consulta: No tienes permisos para modificar este perfil.
+              </div>
+            }
+
+            <div class="form-grid-luxury">
+              
+              <div class="input-lux-group span-2">
+                <label>Nombre Completo del Operativo</label>
+                <input type="text" [(ngModel)]="usuarioActual.nombre" name="nombre" required placeholder="Ej. Alisson Valeria Ramos" [disabled]="!esAdministrador()" />
+              </div>
+
+              <div class="input-lux-group">
+                <label>Correo Electrónico de Acceso</label>
+                <input type="email" [(ngModel)]="usuarioActual.correo" name="correo" required placeholder="nombre@ggloss.com" autocomplete="off" [disabled]="!esAdministrador()" />
+              </div>
+
+              <div class="input-lux-group">
+                <label>Contraseña de Seguridad</label>
+                <input type="password" [(ngModel)]="usuarioActual.password" name="password" required placeholder="••••••••" autocomplete="off" [disabled]="!esAdministrador()" />
+              </div>
+
+              <div class="input-lux-group">
+                <label>Rol / Permisos del Sistema</label>
+                <select [(ngModel)]="usuarioActual.rol" name="rol" [disabled]="!esAdministrador()">
+                  <option value="Vendedor">Vendedor</option>
+                  <option value="Cajero">Cajero</option>
+                  <option value="Administrador">Administrador</option>
+                  <option value="Supervisor">Supervisor</option>
+                </select>
+              </div>
+
+              <div class="input-lux-group">
+                <label>Sede Asignada Operacional</label>
+                <select [(ngModel)]="usuarioActual.sede" name="sede" [disabled]="!esAdministrador()">
+                  <option value="Micaela">Sede Micaela</option>
+                  <option value="Pascana">Sede Pascana</option>
+                </select>
+              </div>
+
+              <div class="input-lux-group span-2" *ngIf="modoEdicion">
+                <label>Estado del Acceso Corporativo</label>
+                <select [(ngModel)]="usuarioActual.estado" name="estado" [disabled]="!esAdministrador()">
+                  <option value="Activo">🟢 Perfil Activo</option>
+                  <option value="Suspendido">🔴 Cuenta Suspendida</option>
+                  <option value="Inactivo">⚪ Inactivo Temporal</option>
+                </select>
+              </div>
+
+            </div>
+
+            <footer class="modal-lux-footer">
+  <button type="button" class="btn-lux-cancel" (click)="modalVisible = false">Cerrar Ventana</button>
+  
+  @if (esAdministrador()) {
+    <button type="submit" class="btn-lux-save">
+      {{ modoEdicion ? 'Confirmar Modificación' : 'Dar de Alta Personal' }}
+    </button>
+  }
+</footer>
+          </form>
+
+        </div>
+      </div>
+    }
+
+  </div>
+</ion-content>

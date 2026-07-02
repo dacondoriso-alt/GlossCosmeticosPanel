@@ -1,0 +1,84 @@
+<aside class="gloss-sidebar" [class.collapsed]="menuColapsado">
+  
+  <button class="toggle-sidebar-btn" (click)="menuColapsado = !menuColapsado" aria-label="Toggle Sidebar">
+    <ion-icon [icon]="menuColapsado ? menuOutline : chevronBackOutline" class="toggle-icon"></ion-icon>
+  </button>
+
+  <div class="sidebar-header">
+    <div class="logo-circle-container">
+      <img src="assets/img/logo.png" alt="G Gloss" class="header-logo-img" />
+    </div>
+    <div class="brand-text-group" *ngIf="!menuColapsado">
+      <h2 class="brand-name">G Gloss</h2>
+      <span class="brand-subtitle">COSMETICS</span>
+    </div>
+  </div>
+
+  <div class="user-profile-card" [class.card-collapsed]="menuColapsado">
+    <div class="avatar-wrapper">
+      <div class="avatar-fallback">
+        {{ obtenerIniciales(usuarioActivo?.nombre) }}
+      </div>
+      <span class="online-badge"></span>
+    </div>
+    <div class="user-info-text" *ngIf="!menuColapsado">
+      <h3 class="user-name">{{ usuarioActivo?.nombre || 'Administrador' }}</h3>
+      <span class="user-role">{{ usuarioActivo?.rol || 'Administrador' }}</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-navigation">
+    <ul class="nav-list">
+      
+      <li class="nav-item" [class.active]="rutaActual.includes('/inicio') || rutaActual.includes('/dashboard')" (click)="navegarA('/inicio')" title="Dashboard">
+        <div class="active-indicator-bar"></div>
+        <ion-icon [icon]="gridOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Dashboard</span>
+      </li>
+
+      <li class="nav-item" [class.active]="rutaActual.includes('/pedidos')" (click)="navegarA('/pedidos')" title="Pedidos">
+        <div class="active-indicator-bar"></div>
+        <ion-icon [icon]="bagHandleOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Pedidos</span>
+      </li>
+
+      <li class="nav-item" [class.active]="rutaActual.includes('/inventario') || rutaActual.includes('/productos')" (click)="navegarA('/inventario')" title="Inventario">
+        <div class="active-indicator-bar"></div>
+        <ion-icon [icon]="sparklesOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Inventario</span>
+      </li>
+
+      <li class="nav-item" [class.active]="rutaActual.includes('/clientes')" (click)="navegarA('/clientes')" title="Clientes VIP">
+        <div class="active-indicator-bar"></div>
+        <ion-icon [icon]="peopleOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Clientes VIP</span>
+      </li>
+
+      <li class="nav-item" [class.active]="rutaActual.includes('/usuarios')" (click)="navegarA('/usuarios')" title="Personal">
+        <div class="active-indicator-bar"></div>
+        <ion-icon [icon]="shieldCheckmarkOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Personal</span>
+      </li>
+
+      <li class="nav-item" (click)="toggleTemaGlobal()" [title]="modoOscuroActivo ? 'Modo Claro' : 'Modo Oscuro'">
+        <div class="active-indicator-bar" style="background: #ff4da6;" *ngIf="modoOscuroActivo"></div>
+        <ion-icon [icon]="modoOscuroActivo ? moonOutline : sunnyOutline" class="nav-icon" style="color: #ff4da6;"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">
+          {{ modoOscuroActivo ? 'Modo Oscuro' : 'Modo Claro' }}
+        </span>
+      </li>
+
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="footer-divider"></div>
+    <div class="logout-action-box" (click)="cerrarSesion()" title="Cerrar Sesión">
+      <div class="logout-item-inner">
+        <ion-icon [icon]="logOutOutline" class="nav-icon"></ion-icon>
+        <span class="nav-label" *ngIf="!menuColapsado">Cerrar Sesión</span>
+      </div>
+    </div>
+  </div>
+
+</aside>

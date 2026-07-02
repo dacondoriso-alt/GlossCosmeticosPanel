@@ -1,0 +1,35 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+/* 🖤 CONEXIÓN PREMIUM - G GLOSS NOIR */
+body.dark {
+  --ion-color-primary: #FF309A;
+  --ion-color-primary-rgb: 255,48,154;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #e02a88;
+  --ion-color-primary-tint: #ff45a4;
+
+  --ion-background-color: #121113;
+  --ion-background-color-rgb: 18,17,19;
+
+ 
+  --ion-text-color: #f5f2f7;
+  --ion-text-color-rgb: 245,242,247;
+
+  --ion-item-background: #1c1a1e;
+  --ion-item-background-rgb: 28,26,30;
+  
+  --ion-card-background: #1c1a1e;
+  --ion-card-background-rgb: 28,26,30;
+
+  --ion-toolbar-background: #19171b;
+  --ion-tab-bar-background: #19171b;
+  
+ 
+  --ion-border-color: #2d2930;
+
+  
+  ion-title, ion-label, ion-text, ion-item, ion-card {
+    --color: #f5f2f7 !important;
+  }
+}

@@ -1,0 +1,234 @@
+<ion-content [fullscreen]="true">
+  <div class="crm-luxury-container">
+    
+    <header class="crm-luxury-header">
+      <div class="title-area">
+        <span class="micro-brand-tag">G GLOSS COSMETICS • CRM</span>
+        <h1>Cartera de Clientes</h1>
+        <p>Gestión de perfiles de belleza, métricas transaccionales y fidelización en tiempo real.</p>
+      </div>
+
+      <div class="kpi-luxury-stripe">
+        <div class="kpi-mini-card">
+          <div class="kpi-icon-box"><ion-icon name="people-outline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ clientes.length }}</span>
+            <span class="kpi-lbl">Clientes</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card vip-highlight">
+          <div class="kpi-icon-box gold-icon"><ion-icon name="diamond-outline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ obtenerContadorVIP() }}</span>
+            <span class="kpi-lbl">Miembros VIP</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card new-month">
+          <div class="kpi-icon-box pink-icon"><ion-icon name="sparkles-outline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ obtenerContadorNuevos() }}</span>
+            <span class="kpi-lbl">Nuevos este mes</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card revenue">
+          <div class="kpi-icon-box green-icon"><ion-icon name="wallet-outline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ calcularInversionTotalGeneral() | currency:'PEN':'S/ ' }}</span>
+            <span class="kpi-lbl">Ingresos Generados</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="crm-filter-bar">
+      <div class="search-luxury-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input type="text" placeholder="Buscar por nombre, correo o teléfono..." [(ngModel)]="busqueda" />
+      </div>
+    </div>
+
+    <div class="luxury-crm-list-wrapper">
+      <div class="crm-table-header">
+        <div class="th-col col-user">Identidad / Cliente</div>
+        <div class="th-col col-contact">Contacto Directo</div>
+        <div class="th-col col-sede">Sede Frecuente</div>
+        <div class="th-col col-finances">Métricas Comerciales</div>
+        <div class="th-col col-status">Estado</div>
+        <div class="th-col col-actions">Acciones</div>
+      </div>
+
+      <div class="crm-table-body">
+        @for (cliente of clientesFiltrados; track cliente.id) {
+          <div class="crm-row-item" (click)="verDetalle(cliente)">
+            
+            <div class="th-col col-user">
+              <div class="avatar-auto-generated" [style.background]="obtenerColorFondoAvatar(cliente.nombre)">
+                {{ obtenerIniciales(cliente.nombre) }}
+              </div>
+              <div class="identity-text-block">
+                <div class="name-row-badges">
+                  <h4>{{ cliente.nombre || 'Usuario Anónimo' }}</h4>
+                  @if (cliente.totalComprado >= 500) {
+                    <span class="badge-premium-vip">💎 VIP Oro</span>
+                  } @else if (cliente.totalComprado >= 200) {
+                    <span class="badge-premium-frecuente">🌸 Frecuente</span>
+                  }
+                </div>
+                <div class="customer-since-label">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  <span>Cliente desde: {{ cliente.fechaRegistro || '2024' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="th-col col-contact">
+              <div class="contact-sub-row"><ion-icon name="mail-outline"></ion-icon> <span>{{ cliente.correo || '---' }}</span></div>
+              <div class="contact-sub-row"><ion-icon name="call-outline"></ion-icon> <span>{{ cliente.telefono || 'Sin número' }}</span></div>
+            </div>
+
+            <div class="th-col col-sede">
+              <div class="sede-pill-indicator">
+                <ion-icon name="business-outline"></ion-icon>
+                <span>Sede {{ cliente.sedeFrecuente || 'Principal' }}</span>
+              </div>
+            </div>
+
+            <div class="th-col col-finances">
+              <div class="financial-cell-luxury">
+                <div class="fin-item">
+                  <span class="fin-lbl">💰 INVERSIÓN</span>
+                  <span class="fin-val highlight">{{ (cliente.totalComprado || 0) | currency:'PEN':'S/ ' }}</span>
+                </div>
+                <div class="fin-divider"></div>
+                <div class="fin-item">
+                  <span class="fin-lbl">📦 PEDIDOS</span>
+                  <span class="fin-val">{{ cliente.compras || 0 }} u.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="th-col col-status">
+              <span class="status-badge-crm" [ngClass]="obtenerClaseEstado(cliente.estado)">
+                <span class="status-dot"></span>
+                {{ cliente.estado === 'Inactivo' ? 'Suspendido' : 'Activo' }}
+              </span>
+            </div>
+
+            <div class="th-col col-actions" (click)="$event.stopPropagation()">
+              <div class="dropdown-actions-wrapper">
+                <button class="btn-trigger-dots" (click)="toggleMenuAcciones(cliente.id)">
+                  <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+                </button>
+                
+                <div class="dropdown-floating-menu" *ngIf="menuAbiertoId === cliente.id">
+                  <button (click)="verDetalle(cliente); menuAbiertoId = null">
+                    <ion-icon name="eye-outline"></ion-icon> Ver Ficha Completa
+                  </button>
+                  <button (click)="toggleEstadoCliente(cliente.id); menuAbiertoId = null">
+                    <ion-icon name="swap-horizontal-outline"></ion-icon>
+                    {{ cliente.estado === 'Activo' ? 'Suspender Cuenta' : 'Reactivar Cuenta' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        } @empty {
+          <div class="crm-empty-state">
+            <div class="empty-icon">👥</div>
+            <h3>No se encontraron clientes</h3>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (clienteSeleccionado) {
+      <div class="modal-overlay" (click)="clienteSeleccionado = null">
+        <div class="modal-box-luxury animate-slide" (click)="$event.stopPropagation()">
+          
+          <div class="modal-header-luxury">
+            <div class="modal-top-identity">
+              <div class="modal-avatar" [style.background]="obtenerColorFondoAvatar(clienteSeleccionado.nombre)">
+                {{ obtenerIniciales(clienteSeleccionado.nombre) }}
+              </div>
+              <div class="modal-title-meta">
+                <h2>{{ clienteSeleccionado.nombre }}</h2>
+                <div class="modal-badges-row">
+                  <span class="status-badge-crm" [ngClass]="obtenerClaseEstado(clienteSeleccionado.estado)">
+                    <span class="status-dot"></span> {{ clienteSeleccionado.estado === 'Inactivo' ? 'Suspendido' : 'Activo' }}
+                  </span>
+                  @if (clienteSeleccionado.totalComprado >= 500) {
+                    <span class="badge-premium-vip">💎 VIP Oro</span>
+                  }
+                </div>
+              </div>
+            </div>
+            <button class="close-btn-luxury" (click)="clienteSeleccionado = null">✕</button>
+          </div>
+
+          <div class="modal-body-scroll">
+            <div class="modal-sections-grid">
+              
+              <div class="modal-crm-section">
+                <h3><ion-icon name="person-outline"></ion-icon> Información Personal</h3>
+                <div class="info-data-list">
+                  <div class="data-row"><strong>Correo de la App:</strong> <span>{{ clienteSeleccionado.correo }}</span></div>
+                  <div class="data-row"><strong>Teléfono:</strong> <span>{{ clienteSeleccionado.telefono || 'Sin registrar' }}</span></div>
+                  <div class="data-row"><strong>Registro:</strong> <span>{{ clienteSeleccionado.fechaRegistro || '2024' }}</span></div>
+                </div>
+              </div>
+
+              <div class="modal-crm-section">
+                <h3><ion-icon name="analytics-outline"></ion-icon> Actividad Comercial</h3>
+                <div class="info-data-list">
+                  <div class="data-row"><strong>Total Invertido:</strong> <span class="txt-pink-weight">{{ (clienteSeleccionado.totalComprado || 0) | currency:'PEN':'S/ ' }}</span></div>
+                  <div class="data-row"><strong>Pedidos Reales:</strong> <span>{{ clienteSeleccionado.compras || 0 }} órdenes</span></div>
+                  <div class="data-row"><strong>Último Movimiento:</strong> <span>Activo recientemente</span></div>
+                </div>
+              </div>
+
+              <div class="modal-crm-section">
+                <h3><ion-icon name="heart-outline"></ion-icon> Perfil de Preferencias</h3>
+                <div class="info-data-list">
+                  <div class="data-row"><strong>Sede Habitual:</strong> <span>Sede {{ clienteSeleccionado.sedeFrecuente || 'Principal' }}</span></div>
+                  <div class="data-row"><strong>Categoría:</strong> <span>💄 Maquillaje y Skincare</span></div>
+                  <div class="data-row"><strong>Fidelidad:</strong> <span>{{ clienteSeleccionado.totalComprado >= 500 ? 'Nivel Diamante' : 'Nivel Estándar' }}</span></div>
+                </div>
+              </div>
+
+              <div class="modal-crm-section full-width-section">
+                <h3><ion-icon name="time-outline"></ion-icon> Historial Reciente de Pedidos (Firebase)</h3>
+                <div class="crm-mini-history-timeline">
+                  @for (p of clienteSeleccionado.historialPedidos; track p.id) {
+                    <div class="timeline-history-item">
+                      <div class="t-left">
+                        <span class="t-date">{{ p.fecha || 'Reciente' }}</span>
+                        <span class="t-prod">Pedido Nro: #{{ p.id.substring(0,6).toUpperCase() }}</span>
+                      </div>
+                      <div class="t-right">
+                        <span class="t-price">{{ (p.total || 0) | currency:'PEN':'S/ ' }}</span>
+                        <span class="t-status entregado">✔ {{ p.estado || 'Completado' }}</span>
+                      </div>
+                    </div>
+                  } @empty {
+                    <p style="font-size: 11.5px; color: #A38591; text-align: center; margin: 10px 0;">Este cliente aún no registra órdenes de compra.</p>
+                  }
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="modal-footer-luxury">
+            <button class="btn-modal-action-toggle" (click)="toggleEstadoCliente(clienteSeleccionado.id)">
+              <ion-icon name="shield-half-outline"></ion-icon>
+              {{ clienteSeleccionado.estado === 'Activo' ? 'Suspender Operaciones' : 'Reactivar Cuenta Cliente' }}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    }
+
+  </div>
+</ion-content>

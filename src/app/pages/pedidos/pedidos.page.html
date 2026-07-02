@@ -1,0 +1,353 @@
+<ion-content [fullscreen]="true">
+  <div class="orders-luxury-wrapper">
+    
+    <header class="luxury-main-header">
+      <div class="title-area">
+        <h1>Centro de Pedidos</h1>
+        <p>Monitoreo logístico inteligente y flujos transaccionales en tiempo real.</p>
+      </div>
+
+      <div class="header-right-meta">
+        <div class="live-sync-pill" [class.offline]="!firebaseOnline">
+          <span class="pulse-dot"></span>
+          <ion-icon [icon]="wifiOutline"></ion-icon>
+          <span>{{ firebaseOnline ? 'Firebase Conectado' : 'Sin Red' }}</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-luxury-strip">
+      <div class="kpi-card-mini" (click)="cambiarEstadoFiltro('Todos')">
+        <div class="mini-lbl">Activos totales</div>
+        <div class="mini-val">{{ totalActivosCount }} <span class="sub-desc">u.</span></div>
+      </div>
+      <div class="kpi-card-mini pending" (click)="cambiarEstadoFiltro('Pendiente')">
+        <div class="mini-lbl">🟡 Pendientes</div>
+        <div class="mini-val">{{ pendienteCount }}</div>
+      </div>
+      <div class="kpi-card-mini processing" (click)="cambiarEstadoFiltro('En Preparación')">
+        <div class="mini-lbl">🔵 En preparación</div>
+        <div class="mini-val">{{ preparacionCount }}</div>
+      </div>
+      <div class="kpi-card-mini delivery" (click)="cambiarEstadoFiltro('En Camino')">
+        <div class="mini-lbl">🟣 En camino</div>
+        <div class="mini-val">{{ enCaminoCount }}</div>
+      </div>
+      <div class="kpi-card-mini pickup" (click)="cambiarEstadoFiltro('Listo para Recoger')">
+        <div class="mini-lbl">🟢 Listos recojo</div>
+        <div class="mini-val">{{ listoRecogerCount }}</div>
+      </div>
+      <div class="kpi-card-mini success" (click)="cambiarEstadoFiltro('Entregado')">
+        <div class="mini-lbl">✅ Entregados Hoy</div>
+        <div class="mini-val">{{ entregadosHoyCount }}</div>
+      </div>
+    </section>
+
+    <div class="luxury-filter-control-panel">
+      
+      <div class="control-row-first">
+        <div class="sede-tab-selector">
+          <button [class.active]="sedeSeleccionada === 'Todas'" (click)="cambiarSedeFiltro('Todas')">
+            <ion-icon [icon]="layersOutline"></ion-icon> Todas las Sedes
+          </button>
+          <button [class.active]="sedeSeleccionada === 'Micaela'" (click)="cambiarSedeFiltro('Micaela')">
+            <ion-icon [icon]="businessOutline"></ion-icon> Sede Micaela
+          </button>
+          <button [class.active]="sedeSeleccionada === 'Pascana'" (click)="cambiarSedeFiltro('Pascana')">
+            <ion-icon [icon]="storefrontOutline"></ion-icon> Sede Pascana
+          </button>
+        </div>
+
+        <div class="search-luxury-box">
+          <ion-searchbar 
+            placeholder="Buscar por ID, clienta, teléfono o cosmético..." 
+            animated="true"
+            class="cosmetic-searchbar"
+            (ionInput)="buscarPedido($event)">
+          </ion-searchbar>
+        </div>
+      </div>
+
+      <div class="control-row-second">
+        <div class="state-chips-scroll">
+          <span class="filter-label-title">Estados:</span>
+          <button class="state-chip" [class.active]="estadoSeleccionado === 'Todos'" (click)="cambiarEstadoFiltro('Todos')">Todos</button>
+          <button class="state-chip p-pend" [class.active]="estadoSeleccionado === 'Pendiente'" (click)="cambiarEstadoFiltro('Pendiente')">Pendientes</button>
+          <button class="state-chip p-prep" [class.active]="estadoSeleccionado === 'En Preparación'" (click)="cambiarEstadoFiltro('En Preparación')">En Preparación</button>
+          <button class="state-chip p-cam" [class.active]="estadoSeleccionado === 'En Camino'" (click)="cambiarEstadoFiltro('En Camino')">En Camino</button>
+          <button class="state-chip p-rec" [class.active]="estadoSeleccionado === 'Listo para Recoger'" (click)="cambiarEstadoFiltro('Listo para Recoger')">Listos Recojo</button>
+          <button class="state-chip p-ent" [class.active]="estadoSeleccionado === 'Entregado'" (click)="cambiarEstadoFiltro('Entregado')">Entregados</button>
+          <button class="state-chip p-can" [class.active]="estadoSeleccionado === 'Cancelado'" (click)="cambiarEstadoFiltro('Cancelado')">Cancelados</button>
+        </div>
+
+        <div class="fast-action-filters">
+          <button [class.selected]="filtroRapido === 'todos'" (click)="cambiarFiltroRapido('todos')">Todos</button>
+          <button [class.selected]="filtroRapido === 'delivery'" (click)="cambiarFiltroRapido('delivery')">🚴 Delivery</button>
+          <button [class.selected]="filtroRapido === 'recojo'" (click)="cambiarFiltroRapido('recojo')">🛍️ Recojo</button>
+          <button [class.selected]="filtroRapido === 'hoy'" (click)="cambiarFiltroRapido('hoy')">📅 Hoy</button>
+          <button [class.selected]="filtroRapido === 'urgente'" (click)="cambiarFiltroRapido('urgente')">🔥 Alta Prioridad</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="luxury-orders-layout-grid">
+      
+      @for (pedido of pedidosFiltrados; track pedido.id) {
+        
+        <div class="luxury-order-card" [class.card-urgente]="calcularPrioridadDirecta(40, pedido.estado) === 'Urgente'">
+          
+          <div class="card-header-meta">
+            <div class="left-badge-group">
+              <span class="id-luxury-badge">#{{ pedido.id }}</span>
+              <span class="priority-pill" [ngClass]="calcularPrioridadDirecta(30, pedido.estado).toLowerCase()">
+                {{ calcularPrioridadDirecta(40, pedido.estado) }}
+              </span>
+            </div>
+            <div class="time-elapsed">
+              <ion-icon [icon]="calendarOutline"></ion-icon>
+              <span>{{ obtenerTiempoRelativo(pedido.fecha) }}</span>
+            </div>
+          </div>
+
+          <div class="card-main-body-flex">
+            
+            <div class="body-column client-premium-info">
+              <span class="micro-section-title">Clienta G Gloss</span>
+              <div class="client-avatar-row">
+                <div class="luxury-avatar">
+                  {{ (pedido.clienteNombre || pedido.nombre || 'A')[0] | uppercase }}
+                </div>
+                <div class="client-text-meta">
+                  <h4>{{ pedido.clienteNombre || pedido.nombre || 'Cliente G Gloss' }}</h4>
+                  <div class="badges-row-client">
+                    <span class="vip-badge" *ngIf="pedido.vip || pedido.totalCompras > 10">✨ VIP Gold</span>
+                    <span class="compras-badge">{{ pedido.totalCompras || '3' }} compras</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="date-sub-details">
+                <span>Registrado: <strong>{{ formatearFechaObjeto(pedido.fecha).fecha }}</strong></span>
+                <span>Hora: {{ formatearFechaObjeto(pedido.fecha).hora }}</span>
+              </div>
+            </div>
+
+            <div class="body-column products-luxury-list-box">
+              <div class="prod-box-header">
+                <span class="micro-section-title">Productos a empacar</span>
+                <span class="items-count-badge">{{ pedido.items?.length || pedido.productos?.length || 0 }} items</span>
+              </div>
+
+              <div class="custom-products-scroll-strip">
+                @for (prod of (pedido.items || pedido.productos); track $index) {
+                  <div class="mini-product-row-item">
+                    <div class="prod-img-wrapper">
+                      <img [src]="prod.imagen || 'assets/img/logo.png'" (error)="prod.imagen = 'assets/img/logo.png'" alt="Cosmetic">
+                      <span class="qty-bubble">x{{ prod.cantidad || 1 }}</span>
+                    </div>
+                    <div class="prod-caption">
+                      <span class="p-name">{{ prod.nombre || prod.productoNombre || 'Cosmético G Gloss' }}</span>
+                      <span class="p-subtext">
+                        Marca: <strong>{{ prod.marca || 'G Gloss' }}</strong> | 
+                        Tono: <strong [class.has-tone]="prod.tono || prod.color">{{ prod.tono || prod.color || 'Único' }}</strong>
+                      </span>
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="empty-products-msg">Ningún cosmético asignado a la orden.</p>
+                }
+              </div>
+            </div>
+
+            <div class="body-column logistics-luxury-box">
+              <span class="micro-section-title">Logística y Despacho</span>
+              
+              <div class="shipping-type-pill" [class.is-delivery]="pedido.envio?.toLowerCase() === 'delivery'">
+                <span>{{ pedido.envio?.toLowerCase() === 'delivery' ? '🚴 Despacho Delivery' : '🛍️ Recojo en Tienda' }}</span>
+              </div>
+
+              <div class="address-metadata-block">
+                <div class="meta-row">
+                  <ion-icon [icon]="businessOutline"></ion-icon>
+                  <span>Sede: <strong>{{ pedido.sede || 'Principal' }}</strong></span>
+                </div>
+                <div class="meta-row" *ngIf="pedido.distrito || pedido.direccionEnvio">
+                  <ion-icon [icon]="mapOutline"></ion-icon>
+                  <span class="truncate-txt" [title]="pedido.direccionEnvio">
+                    {{ pedido.envio?.toLowerCase() === 'delivery' ? pedido.direccionEnvio : 'Recoge en local' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="body-column financial-and-state-box">
+              <span class="micro-section-title">Finanzas y Estado</span>
+              
+              <div class="payment-method-luxury-pill">
+  <ion-icon [icon]="obtenerIconoPago(pedido.metodo)"></ion-icon>
+  <span>{{ pedido.metodo || 'Pago Pendiente' }}</span>
+</div>
+
+              <div class="operation-code-luxury" [class.no-code]="!pedido.numeroOperacion && !pedido.nroOperacion">
+                Op: <strong>{{ pedido.numeroOperacion || pedido.nroOperacion || 'Por Validar' }}</strong>
+              </div>
+
+              <div class="luxury-total-card-holder">
+                <span class="lbl-tot">Total</span>
+                <span class="val-tot">{{ (pedido.total || 0) | currency:'PEN':'S/ ' }}</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="luxury-order-timeline-stepper">
+            
+            <ng-container *ngIf="pedido.envio?.toLowerCase() === 'delivery'">
+              <div class="step-node completed">
+                <span class="dot">✔</span><span class="step-lbl">Recibido</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) !== 'Pendiente'">
+                <span class="dot"></span><span class="step-lbl">Preparando</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) === 'En Camino' || normalizarEstado(pedido.estado) === 'Entregado'">
+                <span class="dot"></span><span class="step-lbl">En Camino</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) === 'Entregado'">
+                <span class="dot"></span><span class="step-lbl">Entregado</span>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="pedido.envio?.toLowerCase() !== 'delivery'">
+              <div class="step-node completed">
+                <span class="dot">✔</span><span class="step-lbl">Recibido</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) !== 'Pendiente'">
+                <span class="dot"></span><span class="step-lbl">Preparando</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) === 'Listo para Recoger' || normalizarEstado(pedido.estado) === 'Entregado'">
+                <span class="dot"></span><span class="step-lbl">Listo Recojo</span>
+              </div>
+              <div class="step-node" [class.completed]="normalizarEstado(pedido.estado) === 'Entregado'">
+                <span class="dot"></span><span class="step-lbl">Entregado</span>
+              </div>
+            </ng-container>
+
+            <div class="timeline-cancel-alert" *ngIf="normalizarEstado(pedido.estado) === 'Cancelado'">
+              🚫 Este pedido fue anulado de la base de datos de Firebase.
+            </div>
+          </div>
+
+          <div class="luxury-card-actions-footer">
+            <div class="action-dropdown-selector-box">
+              <ion-icon [icon]="obtenerIconoEstado(pedido.estado)" [ngClass]="obtenerClaseEstado(pedido.estado)"></ion-icon>
+              
+              <select class="luxury-select-native" [value]="normalizarEstado(pedido.estado)" (change)="cambiarEstado(pedido.id, $event)">
+                @for (opcion of obtenerOpcionesEstado(pedido.envio); track opcion) {
+                  <option [value]="opcion">{{ opcion }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="right-buttons-action-pills">
+              <button class="pill-btn sec-btn" (click)="verDetalleCompleto(pedido.id)" title="Ver Ficha Completa">
+                <ion-icon [icon]="eyeOutline"></ion-icon> <span>Detalle</span>
+              </button>
+              <button class="pill-btn sec-btn" (click)="imprimirTicket(pedido.id)" title="Imprimir Comprobante Térmico">
+                <ion-icon [icon]="printOutline"></ion-icon> <span>Ticket</span>
+              </button>
+              <button class="pill-btn whatsapp-btn" (click)="contactarWhatsApp(pedido)">
+                <ion-icon [icon]="chatbubbleEllipsesOutline"></ion-icon> <span>Contactar</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      } @empty {
+        <div class="luxury-no-results-state">
+          <div class="empty-icon-cosmetic">💄</div>
+          <h3>No se encontraron órdenes registradas</h3>
+          <p>Prueba limpiando los filtros o cambiando la sede de búsqueda seleccionada.</p>
+        </div>
+      }
+
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isModalDetalleOpen" (didDismiss)="cerrarModalDetalle()" class="luxury-detail-modal">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="modal-luxury-toolbar">
+          <ion-title>Ficha Técnica de Orden</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModalDetalle()">
+              <ion-icon [icon]="closeOutline" style="color: #1c191a; font-size: 20px;"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <div class="modal-luxury-body" *ngIf="pedidoSeleccionado">
+        <div class="modal-top-strip">
+          <span class="m-id">Orden #{{ pedidoSeleccionado.id }}</span>
+          <span class="m-status" [ngClass]="obtenerClaseEstado(pedidoSeleccionado.estado)">
+            {{ normalizarEstado(pedidoSeleccionado.estado) }}
+          </span>
+        </div>
+
+        <div class="modal-grid-two-cols">
+          <div class="m-col">
+            <h3>Datos de Envío y Contacto</h3>
+            <div class="info-card-data">
+              <p><strong>Clienta:</strong> {{ pedidoSeleccionado.clienteNombre || pedidoSeleccionado.nombre || 'Anónima' }}</p>
+              <p><strong>Teléfono Celular:</strong> {{ pedidoSeleccionado.telefono || 'Sin número' }}</p>
+              <p><strong>Tipo de Despacho:</strong> {{ pedidoSeleccionado.envio?.toUpperCase() === 'DELIVERY' ? '🚴 Delivery' : '🛍️ Recojo' }}</p>
+              <p><strong>Sede Operativa:</strong> Sede {{ pedidoSeleccionado.sede || 'Principal' }}</p>
+              <p *ngIf="pedidoSeleccionado.envio?.toLowerCase() === 'delivery'">
+                <strong>Dirección Completa:</strong> {{ pedidoSeleccionado.direccionEnvio || 'No especificada' }}
+              </p>
+            </div>
+
+            <h3 style="margin-top: 15px;">💳 Transacción Financiera</h3>
+<div class="info-card-data paid">
+  <p><strong>Método Utilizado:</strong> {{ pedidoSeleccionado.metodo || pedidoSeleccionado.metodoPago || 'Efectivo' }}</p>
+  <p><strong>Código de Operación:</strong> {{ pedidoSeleccionado.numeroOperacion || pedidoSeleccionado.nroOperacion || 'Sin Registrar' }}</p>
+  <div class="m-total-price">
+    <span>Total Recaudado:</span> 
+    <span>{{ (pedidoSeleccionado.total || 0) | currency:'PEN':'S/ ' }}</span>
+  </div>
+</div>
+          </div>
+
+          <div class="m-col">
+            <h3>💄 Desglose de Cosméticos Empacados</h3>
+            <div class="modal-products-list">
+              @for (prod of (pedidoSeleccionado.items || pedidoSeleccionado.productos); track $index) {
+                <div class="m-prod-item">
+                  <img [src]="prod.imagen || 'assets/img/logo.png'" alt="Cosmético">
+                  <div class="m-prod-info">
+                    <h4>{{ prod.nombre || prod.productoNombre || 'Producto G Gloss' }}</h4>
+                    <span>Tono: <strong>{{ prod.tono || prod.color || 'Único' }}</strong> | Marca: {{ prod.marca || 'G Gloss' }}</span>
+                  </div>
+                  <div class="m-prod-pricing">
+                    <span class="m-qty">x{{ prod.cantidad || 1 }}</span>
+                    <span class="m-price">{{ (prod.precio || 0) | currency:'PEN':'S/ ' }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="modal-footer-actions">
+              <button class="m-btn print" (click)="imprimirTicket(pedidoSeleccionado.id)">
+                <ion-icon [icon]="printOutline"></ion-icon> Imprimir Comprobante
+              </button>
+              <button class="m-btn chat" (click)="contactarWhatsApp(pedidoSeleccionado)">
+                <ion-icon [icon]="chatbubbleEllipsesOutline"></ion-icon> Chatear WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+</ion-content>

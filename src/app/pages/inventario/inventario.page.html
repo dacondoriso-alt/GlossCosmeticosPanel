@@ -1,0 +1,271 @@
+<ion-content [fullscreen]="true">
+  <div class="inventory-luxury-container">
+    
+    <header class="luxury-inventory-header">
+      <div class="title-brand-block">
+        <span class="brand-sub-tag">G GLOSS COSMETICS • MANAGEMENT</span>
+        <h1>Control de Almacén</h1>
+        <p>Monitoreo inteligente de existencias, variantes cromáticas y logística multisede.</p>
+      </div>
+
+      <div class="kpi-prestige-stripe">
+        <div class="kpi-mini-card">
+          <div class="kpi-icon-box"><ion-icon [icon]="archiveOutline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ productos.length }}</span>
+            <span class="kpi-lbl">Productos</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card">
+          <div class="kpi-icon-box pink-kpi"><ion-icon [icon]="layersOutline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ CATEGORIAS.length }}</span>
+            <span class="kpi-lbl">Categorías</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card critical" [class.active-alert]="obtenerProductosStockCritico() > 0">
+          <div class="kpi-icon-box red-kpi"><ion-icon [icon]="alertCircleOutline"></ion-icon></div>
+          <div class="kpi-meta">
+            <span class="kpi-num">{{ obtenerProductosStockCritico() }}</span>
+            <span class="kpi-lbl">Stock Crítico</span>
+          </div>
+        </div>
+        <div class="kpi-mini-card status-sync">
+          <div class="sync-pulse-dot"></div>
+          <div class="kpi-meta">
+            <span class="kpi-num text-sync">Live</span>
+            <span class="kpi-lbl">Sedes Cloud</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="prestige-filter-control-panel">
+      <div class="action-top-row">
+        <div class="luxury-search-box">
+          <ion-icon [icon]="searchOutline"></ion-icon>
+          <input 
+            type="text" 
+            placeholder="Buscar por nombre, marca, descripción o categoría..." 
+            [(ngModel)]="busqueda" 
+            (input)="filtrarProductos()" />
+        </div>
+
+        <button class="btn-prestige-plus" (click)="agregarNuevo()">
+          <ion-icon [icon]="addOutline"></ion-icon> Añadir Cosmético
+        </button>
+      </div>
+
+      <div class="luxury-category-scroll-bar">
+        <button 
+          class="category-pill" 
+          [class.active]="categoriaSeleccionada === 'Todos'" 
+          (click)="filtrarPorCategoria('Todos')">
+          ✨ Todos
+        </button>
+        @for (cat of CATEGORIAS; track cat) {
+          <button 
+            class="category-pill" 
+            [class.active]="categoriaSeleccionada === cat" 
+            (click)="filtrarPorCategoria(cat)">
+            {{ obtenerIconoCategoria(cat) }} {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="luxury-inventory-grid">
+      @for (p of productosFiltrados; track p.id; let idx = $index) {
+        <div class="prestige-product-card" [class.editing-active-card]="editandoId === p.id">
+          
+          <div class="luxury-photo-showcase">
+            <label class="prestige-main-photo" [style.cursor]="editandoId === p.id ? 'pointer' : 'default'">
+              @if (p.fotoVisualizacion || p.fotos[0]) { 
+                <img [src]="p.fotoVisualizacion || p.fotos[0]" alt="G Gloss Beauty Product" /> 
+              } @else { 
+                <div class="empty-photo-placeholder">
+                  <ion-icon [icon]="cameraOutline"></ion-icon>
+                  <span>Sin Foto</span>
+                </div>
+              }
+              @if (editandoId === p.id) {
+                <input type="file" accept="image/*" hidden (change)="manejarSubidaFoto($event, idx, 0)" />
+              }
+            </label>
+
+            <div class="prestige-mini-grid">
+              @for (n of [0, 1, 2, 3]; track n) {
+                <label 
+                  class="mini-slot-thumb" 
+                  [class.has-image]="p.fotos[n]"
+                  [class.active-thumb]="(p.fotoVisualizacion || p.fotos[0]) === p.fotos[n]"
+                  (mouseenter)="cambiarImagenVisualizacion(p, p.fotos[n])"
+                  (mouseleave)="restaurarImagenVisualizacion(p)"
+                  [style.cursor]="editandoId === p.id ? 'pointer' : 'pointer'">
+                  
+                  @if (p.fotos[n]) { 
+                    <img [src]="p.fotos[n]" alt="Mini-view" /> 
+                  } @else { 
+                    <ion-icon [icon]="addOutline" style="opacity: 0.4; font-size: 10px;"></ion-icon> 
+                  }
+                  @if (editandoId === p.id) {
+                    <input type="file" accept="image/*" hidden (change)="manejarSubidaFoto($event, idx, n)" />
+                  }
+                </label>
+              }
+            </div>
+          </div>
+
+          <div class="luxury-info-showcase">
+            <div class="card-identity-header">
+              <span class="prestige-badge-category">
+                {{ obtenerIconoCategoria(p.category || p.categoria) }} {{ p.categoria }}
+              </span>
+              
+              <div class="prestige-actions-cluster">
+                @if (editandoId !== p.id) {
+                  <button class="action-circle-btn edit" (click)="editandoId = p.id" title="Editar Producto">
+                    <ion-icon [icon]="createOutline"></ion-icon>
+                  </button>
+                } @else {
+                  <button class="action-circle-btn save" (click)="guardar(p, idx)" [disabled]="guardandoId === p.id" title="Guardar cambios">
+                    <ion-icon [icon]="saveOutline"></ion-icon>
+                  </button>
+                  <button class="action-circle-btn cancel" (click)="cancelarEdicion(p)" title="Cancelar">
+                    <ion-icon [icon]="closeOutline"></ion-icon>
+                  </button>
+                }
+                <button class="action-circle-btn delete" (click)="eliminar(p, idx)" title="Eliminar del catálogo">
+                  <ion-icon [icon]="trashOutline"></ion-icon>
+                </button>
+              </div>
+            </div>
+
+            <div class="title-brand-inputs-area">
+              @if (editandoId === p.id) {
+                <input class="input-luxury-title" [(ngModel)]="p.nombre" placeholder="Nombre de cosmético..." />
+                <input class="input-luxury-brand" [(ngModel)]="p.marca" placeholder="Marca (Ej: G Gloss, Dior)..." />
+              } @else {
+                <h2 class="text-luxury-title">{{ p.nombre || 'Cosmético Elegante' }}</h2>
+                <p class="text-luxury-brand">{{ p.marca || 'G Gloss Cosmetics' }}</p>
+              }
+            </div>
+
+            <div class="prestige-price-cards-box">
+              <div class="price-mini-card">
+                <span class="price-lbl">PRECIO REGULAR</span>
+                @if (editandoId === p.id) { 
+                  <div class="input-money-wrapper"><span>S/</span><input type="number" [(ngModel)]="p.precio" /></div>
+                } @else { 
+                  <span class="price-val regular">S/ {{ p.precio | number:'1.2-2' }}</span> 
+                }
+              </div>
+              <div class="price-mini-card gloss-offer-highlight">
+                <span class="price-lbl pink-lbl">OFERTA GLOSS</span>
+                @if (editandoId === p.id) { 
+                  <div class="input-money-wrapper pink-wrap"><span>S/</span><input type="number" [(ngModel)]="p.precioOferta" /></div>
+                } @else { 
+                  <span class="price-val offer">S/ {{ p.precioOferta | number:'1.2-2' }}</span> 
+                }
+              </div>
+            </div>
+
+            <div class="prestige-description-box">
+              <span class="section-micro-lbl">Reseña y Atributos</span>
+              @if (editandoId === p.id) {
+                <textarea class="textarea-luxury" [(ngModel)]="p.descripcion" placeholder="Escribe los detalles y beneficios del producto..."></textarea>
+              } @else {
+                <p class="text-luxury-description" [class.expanded-view]="p.expanded">
+                  {{ p.descripcion || 'Sin descripción redactada todavía para este cosmético premium.' }}
+                </p>
+                <button *ngIf="p.descripcion && p.descripcion.length > 90" class="btn-read-more" (click)="p.expanded = !p.expanded">
+                  {{ p.expanded ? 'Ver menos ↑' : 'Leer descripción completa ↓' }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="luxury-stock-showcase">
+            <div class="prestige-stock-dark-board">
+              
+              <div class="stock-status-indicator-pill" [ngClass]="obtenerClaseStockStatus(p)">
+                <span class="status-dot"></span>
+                <span>{{ obtenerTextoStockStatus(p) }}</span>
+              </div>
+
+              <div class="sedes-progress-bars-area">
+                <div class="sede-progress-row">
+                  <div class="sede-meta-labels">
+                    <span>📍 Local Micaela</span>
+                    <strong>{{ p.tonos > 1 ? obtenerStockTotalSede(p, 'micaela') : p.stockMicaela }} und.</strong>
+                  </div>
+                  <div class="prestige-progress-bar-container">
+                    <div class="bar-fill" [style.width.%]="calcularPorcentajeBarra(p.tonos > 1 ? obtenerStockTotalSede(p, 'micaela') : p.stockMicaela)"></div>
+                  </div>
+                </div>
+
+                <div class="sede-progress-row">
+                  <div class="sede-meta-labels">
+                    <span>📍 Local Pascana</span>
+                    <strong>{{ p.tonos > 1 ? obtenerStockTotalSede(p, 'pascana') : p.stockPascana }} und.</strong>
+                  </div>
+                  <div class="prestige-progress-bar-container">
+                    <div class="bar-fill" [style.width.%]="calcularPorcentajeBarra(p.tonos > 1 ? obtenerStockTotalSede(p, 'pascana') : p.stockPascana)"></div>
+                  </div>
+                </div>
+              </div>
+
+              @if (p.tonos > 1) {
+                <div class="luxury-tonos-chips-title">Variantes de Tono Registradas</div>
+                <div class="prestige-tonos-scroll-grid">
+                  @for (tNum of obtenerArrayTonos(p.tonos); track tNum) {
+                    <div class="tono-chip-item" [class.chip-out-of-stock]="esTonoAgotado(p, tNum) && editandoId !== p.id">
+                      <span class="tono-index-number">T{{ tNum }}</span>
+                      
+                      @if (editandoId === p.id) {
+                        <div class="inputs-inline-editing-tonos">
+                          <input type="number" title="Micaela" [(ngModel)]="p.stockDetalle[tNum].micaela" placeholder="M" />
+                          <input type="number" title="Pascana" [(ngModel)]="p.stockDetalle[tNum].pascana" placeholder="P" />
+                        </div>
+                      } @else {
+                        <span class="stock-summary-mini-txt">
+                          {{ (p.stockDetalle?.[tNum]?.micaela || 0) + (p.stockDetalle?.[tNum]?.pascana || 0) }} u.
+                        </span>
+                      }
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="inputs-direct-stock-edit-wrapper" *ngIf="editandoId === p.id">
+                  <div class="edit-stock-group"><label>Micaela:</label><input type="number" [(ngModel)]="p.stockMicaela" /></div>
+                  <div class="edit-stock-group"><label>Pascana:</label><input type="number" [(ngModel)]="p.stockPascana" /></div>
+                </div>
+              }
+
+              <div class="prestige-total-banner" [class.empty-inventory]="calcularTotalGeneral(p) === 0">
+                TOTAL DISPONIBLE: <span>{{ calcularTotalGeneral(p) === 0 ? 'AGOTADO DE ALMACÉN' : calcularTotalGeneral(p) + ' UNIDADES' }}</span>
+              </div>
+            </div>
+
+            <div class="luxury-tonos-counter-footer">
+              <span class="counter-lbl">Variantes estructurales:</span>
+              <div class="luxury-counter-stepper">
+                @if (editandoId === p.id) { <button class="btn-stepper-ctrl" (click)="modificarCantidadTonos(p, -1)">-</button> }
+                <span class="stepper-val-number">{{ p.tonos }} {{ p.tonos === 1 ? 'Tono único' : 'Tonos' }}</span>
+                @if (editandoId === p.id) { <button class="btn-stepper-ctrl" (click)="modificarCantidadTonos(p, 1)">+</button> }
+              </div>
+            </div>
+          </div>
+
+        </div>
+      } @empty {
+        <div class="luxury-empty-state-card">
+          <div class="empty-sparkle">🌸</div>
+          <h3>Catálogo sin coincidencias</h3>
+          <p>No encontramos cosméticos que correspondan a los criterios de filtrado seleccionados.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</ion-content>

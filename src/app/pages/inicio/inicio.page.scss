@@ -1,0 +1,335 @@
+// 👑 Identidad Premium G Gloss Cosmetics
+$primary-pink: #FF309A;
+$pink-light-bg: #FFF4F9;
+$pink-border: #FAD6E2;
+$text-dark: #120e10;
+$text-medium: #4f4549;
+$text-muted: #A38591;
+$transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+.luxury-dashboard-wrapper {
+  padding: 32px 40px;
+  background: #FFFFFF;
+  min-height: 100vh;
+  color: $text-dark;
+  font-family: 'Poppins', sans-serif;
+}
+
+// 🔘 ENCABEZADO
+.luxury-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+
+  h1 { font-size: 26px; font-weight: 700; margin: 0; color: $text-dark; letter-spacing: -0.5px; }
+  p { font-size: 13.5px; color: $text-muted; margin: 4px 0 0; }
+}
+
+.header-metadata {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-medium;
+    border: 1px solid rgba($pink-border, 0.7);
+    box-shadow: 0 2px 8px rgba(255, 48, 154, 0.02);
+
+    ion-icon { color: $primary-pink; font-size: 15px; }
+
+    &.connection-pill {
+      .live-pulse {
+        width: 8px; height: 8px; background: #2ed573; border-radius: 50%;
+        animation: pulseGlow 2s infinite ease-in-out;
+      }
+      &.offline {
+        .live-pulse { background: #ff4757; }
+        ion-icon { color: $text-muted; }
+      }
+    }
+  }
+}
+
+.period-selector {
+  background: $pink-light-bg;
+  padding: 4px;
+  border-radius: 30px;
+  display: flex;
+  gap: 4px;
+  border: 1px solid rgba($pink-border, 0.3);
+
+  button {
+    border: none; background: transparent; padding: 6px 16px;
+    border-radius: 30px; font-size: 12px; font-weight: 600; color: $text-muted;
+    cursor: pointer; transition: all 0.3s $transition-smooth;
+
+    &.active {
+      background: $primary-pink; color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 48, 154, 0.25);
+    }
+  }
+}
+
+// 📦 CONTENEDORES Y TARJETAS REFINADAS
+.luxury-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid $pink-border;
+  box-shadow: 0 6px 20px rgba(255, 48, 154, 0.015);
+  transition: transform 0.3s $transition-smooth, box-shadow 0.3s $transition-smooth;
+  padding: 24px;
+
+  h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; color: $text-dark; }
+  .subtitle { font-size: 12px; color: $text-muted; display: block; margin-bottom: 20px; }
+
+  &.kpi {
+    display: flex; align-items: center; gap: 16px;
+
+    .kpi-icon-box {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: $pink-light-bg; color: $primary-pink;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .kpi-details {
+      display: flex; flex-direction: column;
+      .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: $text-muted; font-weight: 600; }
+      h2 { font-size: 20px; font-weight: 700; margin: 2px 0; color: $text-dark; }
+      .kpi-trend {
+        font-size: 11px; font-weight: 500; color: $text-muted;
+        &.up { color: #2ed573; }
+        &.down { color: #ff4757; }
+      }
+    }
+
+    &.alert {
+      border-color: rgba($primary-pink, 0.4);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFE 100%);
+    }
+  }
+
+  &.kpi-total-prod {
+    @extend .kpi;
+    background: $pink-light-bg;
+    border-color: rgba($pink-border, 0.5);
+    .kpi-icon-box { background: #FFFFFF; }
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(255, 48, 154, 0.04);
+  }
+}
+
+.luxury-kpi-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 30px;
+}
+
+// 📈 CUADRO DE GRÁFICAS
+.dashboard-charts-row {
+  display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 24px; margin-bottom: 30px;
+}
+.canvas-container {
+  height: 260px; position: relative; width: 100%;
+  &.small { height: 210px; }
+}
+
+// 📋 ESTRUCTURA DE TABLA PREMIUM
+.split-details-row {
+  display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 24px; margin-bottom: 30px;
+}
+
+.premium-table {
+  width: 100%; border-collapse: collapse; text-align: left;
+  th { font-size: 11px; text-transform: uppercase; color: $text-muted; padding: 14px 12px; border-bottom: 1px solid $pink-border; letter-spacing: 0.5px; }
+  td { padding: 14px 12px; font-size: 13.5px; border-bottom: 1px solid rgba($pink-border, 0.25); color: $text-medium; }
+  tr:last-child td { border: none; }
+}
+
+.status-badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: capitalize;
+  &.pendiente { background: #FFF9DB; color: #F59F00; }
+  &.preparación, &.proceso { background: #E3FAFC; color: #0C8599; }
+  &.entregado { background: #EBFBEE; color: #2B8A3E; }
+  &.cancelado { background: #FFE3E3; color: #C92A2A; }
+}
+
+// 💄 SIDE WIDGETS
+.side-widgets { display: flex; flex-direction: column; gap: 24px; }
+
+.critical-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid rgba($pink-border, 0.3);
+  &:last-child { border: none; }
+
+  .product-preview {
+    display: flex; align-items: center; gap: 12px;
+    img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid $pink-border; }
+    .img-placeholder-cosmetic { 
+      width: 38px; height: 38px; border-radius: 10px; background: $pink-light-bg; 
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .prod-text {
+      display: flex; flex-direction: column;
+      strong { font-size: 13px; color: $text-dark; font-weight: 600; }
+      span { font-size: 11px; color: $text-muted; }
+    }
+  }
+}
+
+.stock-badge.action-needed {
+  background: #FFF0F2; color: #E0356C; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+}
+.growth-label { color: #2ED573; font-weight: 600; font-size: 12px; background: #EBFBEE; padding: 2px 8px; border-radius: 10px; }
+.empty-state-text { font-size: 12.5px; color: $text-muted; text-align: center; padding: 20px 0; }
+
+// 🎟️ SECCIÓN DE CUPONES PREMIUM Y ACCIONES CONTROLES
+.coupons-luxury-module {
+  margin-top: 20px; border-top: 1px solid rgba($pink-border, 0.6); padding-top: 35px;
+
+  .module-main-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;
+    .title-area {
+      display: flex; align-items: center; gap: 14px;
+      .icon-indicator {
+        width: 44px; height: 44px; border-radius: 50%; background: $primary-pink; color: #FFFFFF;
+        display: flex; align-items: center; justify-content: center; font-size: 18px;
+        box-shadow: 0 4px 10px rgba(255, 48, 154, 0.2);
+      }
+      h2 { font-size: 19px; font-weight: 700; margin: 0; color: $text-dark; }
+      p { font-size: 13px; color: $text-muted; margin: 2px 0 0; }
+    }
+  }
+}
+
+.gloss-action-btn {
+  background: $primary-pink; color: #FFFFFF; border: none; padding: 12px 24px; border-radius: 30px;
+  font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 48, 154, 0.25); transition: all 0.3s $transition-smooth;
+  &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 48, 154, 0.4); }
+}
+
+.coupons-layout-grid { display: grid; grid-template-columns: 1.6fr 1.4fr; gap: 24px; }
+
+.coupon-stats-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 24px;
+  .c-stat {
+    background: $pink-light-bg; padding: 16px; border-radius: 16px; display: flex; flex-direction: column; align-items: center;
+    border: 1px solid rgba($pink-border, 0.4);
+    .num { font-size: 22px; font-weight: 700; color: $text-dark; }
+    .lbl { font-size: 11px; color: $text-muted; margin-top: 4px; text-align: center; font-weight: 500; }
+    &.active .num { color: #2ED573; }
+  }
+}
+
+.section-micro-title { font-size: 12px; text-transform: uppercase; color: $text-muted; letter-spacing: 0.6px; margin-bottom: 12px; font-weight: 600; }
+
+.micro-coupons-list {
+  display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;
+  .micro-coupon-row {
+    display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+    background: #FFFFFF; border: 1px solid rgba($pink-border, 0.5); border-radius: 14px; font-size: 13px;
+    
+    .code-info-group {
+      display: flex; align-items: center; gap: 8px;
+      .ticket-emoji { font-size: 14px; }
+      .code-badge { font-weight: 700; color: $text-dark; }
+    }
+    .desc-val { font-weight: 600; color: $primary-pink; }
+    .exp-subtext { display: block; font-size: 10.5px; color: $text-muted; margin-top: 2px; }
+
+    .pill-status {
+      font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #FFF0F2; color: #E0356C;
+      &.on { background: #EBFBEE; color: #2B8A3E; }
+      &.toggleable { cursor: pointer; user-select: none; transition: 0.2s ease; &:hover { transform: scale(1.05); } }
+    }
+  }
+}
+
+.actions-pill-group {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.delete-coupon-btn {
+  background: #F1F3F5; color: #868E96; border: none; width: 24px; height: 24px;
+  border-radius: 50%; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s ease;
+  &:hover { background: #E0356C; color: #FFFFFF; transform: scale(1.1); }
+}
+
+// 🌸 TARJETA ROSA DESTACADA EN TONOS DORADOS
+.premium-pink-gradient {
+  background: linear-gradient(145deg, #FF309A 0%, #FF66B6 100%); color: #FFFFFF; border: none;
+  display: flex; flex-direction: column; justify-content: center; padding: 32px;
+  box-shadow: 0 8px 25px rgba(255, 48, 154, 0.15);
+
+  .featured-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: 20px; width: fit-content; }
+  
+  .featured-code { 
+    font-size: 42px; font-weight: 800; margin: 12px 0 4px; letter-spacing: 1px;
+    color: #FFF2B2; // Dorado Champaña refinado
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.15), 0 0 10px rgba(255, 242, 178, 0.25);
+  }
+  .featured-desc { font-size: 13px; color: rgba(255, 255, 255, 0.9); margin: 0 0 28px; line-height: 1.5; }
+}
+
+.progress-container-gloss {
+  margin-top: auto;
+  .progress-header { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 8px; color: rgba(255, 255, 255, 0.9); }
+  .progress-bar-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.25); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #FFFFFF; border-radius: 10px; width: 75%; animation: fillProgress 1.5s $transition-smooth forwards; }
+}
+
+// 🌟 ESTILOS DEL MODAL DE REGISTRO
+.premium-gloss-modal {
+  --background: transparent; --width: 440px; --height: auto; --border-radius: 28px;
+  --box-shadow: 0 20px 50px rgba(255, 48, 154, 0.15); align-items: center;
+}
+.modal-luxury-content {
+  background: #FFFFFF; padding: 30px; border-radius: 28px; border: 1px solid #FAD6E2;
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    h3 { font-size: 18px; font-weight: 700; color: #120e10; margin: 0; }
+    .close-modal-btn {
+      background: #FFF4F9; border: none; color: #FF309A; width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+      &:hover { background: #FF309A; color: #FFFFFF; }
+    }
+  }
+  .modal-intro { font-size: 12.5px; color: #A38591; margin: 0 0 24px 0; }
+}
+.gloss-form-group {
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px;
+  label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: #A38591; letter-spacing: 0.5px; }
+  .luxury-input {
+    background: #FAFAFC; border: 1px solid #FAD6E2; padding: 12px 16px; border-radius: 14px; font-size: 14px; outline: none;
+    &:focus { border-color: #FF309A; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(255, 48, 154, 0.1); }
+  }
+}
+.gloss-form-toggle {
+  display: flex; align-items: center; justify-content: space-between; margin: 10px 0 26px;
+  label { font-size: 13px; color: #4f4549; }
+  .luxury-checkbox { accent-color: #FF309A; width: 18px; height: 18px; cursor: pointer; }
+}
+.modal-actions-row {
+  display: flex; gap: 12px;
+  button { flex: 1; padding: 12px; border-radius: 30px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s ease; }
+  .gloss-cancel-btn { background: #F1F3F5; color: #868E96; border: none; }
+  .gloss-submit-btn { background: #FF309A; color: #FFFFFF; border: none; box-shadow: 0 4px 12px rgba(255, 48, 154, 0.2); }
+}
+
+// 🎬 KEYFRAMES
+@keyframes pulseGlow {
+  0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 213, 115, 0); }
+  100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+}
+@keyframes fillProgress { from { width: 0%; } }

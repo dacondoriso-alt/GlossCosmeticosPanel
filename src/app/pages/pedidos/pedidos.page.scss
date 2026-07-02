@@ -1,0 +1,538 @@
+// 💎 Identidad Visual G Gloss Cosmetics (Shopify & Dior Inspiration)
+$primary-pink: #FF309A;
+$pink-soft-bg: #FFF4F9;
+$pink-border: #FAD6E2;
+$luxury-dark: #1C191A;
+$luxury-medium: #4A4346;
+$luxury-muted: #A38591;
+$transition-luxury: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+.orders-luxury-wrapper {
+  padding: 32px 40px;
+  background: #FAFAFC;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: $luxury-dark;
+}
+
+// 👑 ENCABEZADO MINIMALISTA
+.luxury-main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+
+  h1 { font-size: 26px; font-weight: 700; margin: 0; color: $luxury-dark; letter-spacing: -0.5px; }
+  p { font-size: 13px; color: $luxury-muted; margin: 4px 0 0; }
+}
+
+.live-sync-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $luxury-medium;
+  border: 1px solid $pink-border;
+
+  ion-icon { color: $primary-pink; }
+  .pulse-dot {
+    width: 7px; height: 7px; background: #2ed573; border-radius: 50%;
+    animation: pulseSync 2s infinite ease-in-out;
+  }
+  &.offline {
+    .pulse-dot { background: #ff4757; }
+    ion-icon { color: $luxury-muted; }
+  }
+}
+
+// 📊 BANNER DE ESTADÍSTICAS RÁPIDAS
+.kpi-luxury-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+
+  .kpi-card-mini {
+    background: #FFFFFF;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba($pink-border, 0.5);
+    cursor: pointer;
+    transition: $transition-luxury;
+
+    .mini-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; color: $luxury-muted; letter-spacing: 0.3px; }
+    .mini-val { font-size: 22px; font-weight: 700; color: $luxury-dark; margin-top: 4px; }
+    .sub-desc { font-size: 12px; color: $luxury-muted; font-weight: 400; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba($primary-pink, 0.03);
+      border-color: $primary-pink;
+    }
+  }
+}
+
+// 🎛️ PANEL DE FILTROS AVANZADOS
+.luxury-filter-control-panel {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 16px 20px;
+  border: 1px solid $pink-border;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+}
+
+.control-row-first {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.sede-tab-selector {
+  display: flex;
+  background: $pink-soft-bg;
+  padding: 4px;
+  border-radius: 30px;
+  gap: 2px;
+
+  button {
+    border: none; background: transparent; padding: 8px 18px; border-radius: 30px;
+    font-size: 12.5px; font-weight: 600; color: $luxury-muted; display: flex; align-items: center; gap: 6px;
+    cursor: pointer; transition: $transition-luxury;
+
+    ion-icon { font-size: 14px; }
+    &.active {
+      background: $primary-pink; color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 48, 154, 0.2);
+    }
+  }
+}
+
+.search-luxury-box {
+  width: 380px;
+  .cosmetic-searchbar {
+    --background: #FAFAFC;
+    --border-radius: 30px;
+    padding: 0;
+    height: 40px;
+    border: 1px solid rgba($pink-border, 0.7);
+    border-radius: 30px;
+    --box-shadow: none;
+    &:focus-within { border-color: $primary-pink; }
+  }
+}
+
+.control-row-second {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba($pink-border, 0.3);
+  padding-top: 12px;
+  gap: 15px;
+}
+
+.state-chips-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .filter-label-title { font-size: 12px; font-weight: 700; color: $luxury-medium; text-transform: uppercase; margin-right: 4px; }
+  
+  .state-chip {
+    border: 1px solid #EAECEF; background: #FFFFFF; padding: 5px 12px; border-radius: 12px;
+    font-size: 12px; font-weight: 500; color: $luxury-medium; cursor: pointer; transition: 0.2s ease;
+    
+    &:hover { border-color: $primary-pink; color: $primary-pink; }
+    &.active { background: $luxury-dark; color: #FFFFFF; border-color: $luxury-dark; }
+  }
+}
+
+.fast-action-filters {
+  display: flex; gap: 6px;
+  button {
+    border: none; background: #FAFAFC; padding: 6px 14px; border-radius: 10px;
+    font-size: 11.5px; font-weight: 600; color: $luxury-medium; cursor: pointer;
+    &.selected { background: $pink-soft-bg; color: $primary-pink; border: 1px solid rgba($primary-pink, 0.3); }
+  }
+}
+
+// 📋 CUADRÍCULA Y TARJETAS DE PEDIDOS
+.luxury-orders-layout-grid {
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.luxury-order-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid $pink-border;
+  box-shadow: 0 4px 20px rgba(255, 48, 154, 0.005);
+  padding: 24px;
+  transition: $transition-luxury;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: $primary-pink;
+    box-shadow: 0 12px 30px rgba(255, 48, 154, 0.03);
+  }
+
+  &.card-urgente {
+    border-left: 4px solid #ff4757;
+  }
+}
+
+// Fila superior interna de la tarjeta
+.card-header-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba($pink-border, 0.25); padding-bottom: 12px;
+
+  .left-badge-group { display: flex; align-items: center; gap: 10px; }
+  .id-luxury-badge { background: $luxury-dark; color: #FFFFFF; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 8px; letter-spacing: 0.5px; }
+  
+  .priority-pill {
+    font-size: 10px; text-transform: uppercase; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.3px;
+    &.urgente { background: #FFF0F2; color: #ff4757; }
+    &.normal { background: #FFF9DB; color: #f59f00; }
+    &.baja { background: #F1F3F5; color: #868e96; }
+  }
+
+  .time-elapsed {
+    display: flex; align-items: center; gap: 5px; font-size: 12px; color: $luxury-muted; font-weight: 500;
+    ion-icon { color: $primary-pink; }
+  }
+}
+
+// Grid de cuatro columnas internas
+.card-main-body-flex {
+  display: grid; grid-template-columns: 1.1fr 1.6fr 1.2fr 1.1fr; gap: 24px;
+  
+  .body-column {
+    display: flex; flex-direction: column; gap: 8px;
+    border-right: 1px solid #F1F3F5; padding-right: 12px;
+    &:last-child { border-right: none; padding-right: 0; }
+  }
+}
+
+.micro-section-title { font-size: 10px; font-weight: 700; color: $luxury-muted; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+
+// Columna 1: Clienta
+.client-avatar-row {
+  display: flex; align-items: center; gap: 12px; margin-top: 2px;
+  
+  .luxury-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: $pink-soft-bg; color: $primary-pink;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; border: 1px solid rgba($primary-pink, 0.1);
+  }
+
+  .client-text-meta {
+    h4 { font-size: 13.5px; font-weight: 700; color: $luxury-dark; margin: 0; }
+    .badges-row-client { display: flex; gap: 4px; margin-top: 2px; }
+    .vip-badge { background: #FFF9E6; color: #D4AF37; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+    .compras-badge { background: #F1F3F5; color: $luxury-medium; font-size: 9.5px; padding: 1px 5px; border-radius: 4px; }
+  }
+}
+.date-sub-details {
+  font-size: 11.5px; color: $luxury-muted; display: flex; flex-direction: column; gap: 2px; margin-top: 4px;
+  strong { color: $luxury-medium; }
+}
+
+// Columna 2: Productos con Scroll
+.prod-box-header { display: flex; justify-content: space-between; align-items: center; }
+.items-count-badge { background: rgba($primary-pink, 0.06); color: $primary-pink; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+
+.custom-products-scroll-strip {
+  display: flex; flex-direction: column; gap: 8px; max-height: 110px; overflow-y: auto; padding-right: 4px;
+
+  .mini-product-row-item {
+    display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba($pink-border, 0.4);
+    &:last-child { border-bottom: none; }
+
+    .prod-img-wrapper {
+      position: relative; flex-shrink: 0;
+      img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid rgba($pink-border, 0.6); }
+      .qty-bubble {
+        position: absolute; -top: 5px; -right: 5px; background: $luxury-dark; color: #FFFFFF;
+        font-size: 8.5px; font-weight: 700; width: 15px; height: 15px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+      }
+    }
+
+    .prod-caption {
+      display: flex; flex-direction: column; gap: 1px;
+      .p-name { font-size: 12.5px; color: $luxury-dark; font-weight: 500; }
+      .p-subtext {
+        font-size: 10.5px; color: $luxury-muted;
+        .has-tone { color: $primary-pink; background: $pink-soft-bg; padding: 0 3px; border-radius: 30px; }
+      }
+    }
+  }
+}
+
+// Columna 3: Logística
+.shipping-type-pill {
+  background: #E8F5E9; color: #2E7D32; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; width: fit-content;
+  &.is-delivery { background: #F3E5F5; color: #6A1B9A; }
+}
+.address-metadata-block {
+  display: flex; flex-direction: column; gap: 6px; margin-top: 4px;
+  .meta-row {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: $luxury-medium;
+    ion-icon { color: $primary-pink; font-size: 14px; }
+    .truncate-txt { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+}
+
+// Columna 4: Financiero
+.payment-method-luxury-pill {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: $luxury-dark;
+  ion-icon { color: $primary-pink; font-size: 14px; }
+}
+.operation-code-luxury {
+  font-size: 11px; color: $luxury-muted; font-family: monospace;
+  strong { background: #F1F3F5; padding: 2px 6px; border-radius: 4px; color: $luxury-medium; }
+  &.no-code strong { color: #ff4757; background: #FFF0F2; }
+}
+.luxury-total-card-holder {
+  background: $pink-soft-bg; padding: 6px 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-top: auto;
+  .lbl-tot { font-size: 11px; color: $primary-pink; font-weight: 600; text-transform: uppercase; }
+  .val-tot { font-size: 14.5px; color: $primary-pink; font-weight: 800; }
+}
+
+// 🧭 LÍNEA DE PROGRESO / TIMELINE STEPPER
+.luxury-order-timeline-stepper {
+  display: flex; justify-content: space-between; align-items: center; background: #FAFAFC;
+  padding: 12px 30px; border-radius: 14px; position: relative; margin: 4px 0;
+
+  &::before {
+    content: ''; position: absolute; left: 45px; right: 45px; top: 21px; height: 2px; background: #E9ECEF; z-index: 1;
+  }
+
+  .step-node {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; z-index: 2; flex: 1;
+
+    .dot {
+      width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #CED4DA;
+      display: flex; align-items: center; justify-content: center; font-size: 9px; color: transparent; transition: 0.3s;
+    }
+    .step-lbl { font-size: 10.5px; font-weight: 600; color: $luxury-muted; }
+
+    &.completed {
+      .dot { border-color: $primary-pink; background: $primary-pink; color: #FFFFFF; }
+      .step-lbl { color: $primary-pink; }
+    }
+  }
+
+  .timeline-cancel-alert { width: 100%; text-align: center; font-size: 11.5px; font-weight: 600; color: #ff4757; padding: 4px 0; }
+}
+
+// ⚡ ACCIONES COMPONENTES INFERIORES
+.luxury-card-actions-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba($pink-border, 0.25); padding-top: 14px;
+}
+
+.action-dropdown-selector-box {
+  display: flex; align-items: center; gap: 8px; background: #FAFAFC; padding: 4px 12px; border-radius: 30px; border: 1px solid #E4E7EB;
+  
+  ion-icon { 
+    font-size: 15px; 
+    &.status-pendiente { color: #FF9800; }
+    &.status-preparacion { color: #2196F3; }
+    &.status-camino { color: #9C27B0; }
+    &.status-recoger { color: #009688; }
+    &.status-entregado { color: #4CAF50; }
+    &.status-cancelado { color: #ff4757; }
+  }
+
+  .luxury-select-native {
+    border: none; background: transparent; font-size: 12px; font-weight: 700; color: $luxury-dark; outline: none; cursor: pointer;
+  }
+}
+
+.right-buttons-action-pills {
+  display: flex; gap: 8px;
+
+  .pill-btn {
+    border: none; padding: 8px 16px; border-radius: 30px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s;
+
+    ion-icon { font-size: 14px; }
+    
+    &.sec-btn {
+      background: #FAFAFC; color: $luxury-medium; border: 1px solid #E4E7EB;
+      &:hover { border-color: $primary-pink; color: $primary-pink; background: $pink-soft-bg; }
+    }
+
+    &.whatsapp-btn {
+      background: #25D366; color: #FFFFFF;
+      &:hover { background: #20ba5a; transform: scale(1.03); }
+    }
+  }
+}
+
+// 💄 ESTADO VACÍO (EMPTY STATE)
+.luxury-no-results-state {
+  text-align: center; padding: 60px; background: #FFFFFF; border-radius: 24px; border: 1px dashed $pink-border;
+  .empty-icon-cosmetic { font-size: 40px; margin-bottom: 12px; }
+  h3 { font-size: 16px; font-weight: 700; margin: 0; color: $luxury-dark; }
+  p { font-size: 12.5px; color: $luxury-muted; margin: 6px 0 0; }
+}
+
+// 📱 DISEÑO RESPONSIVO DIOR STYLE
+@media (max-width: 1400px) {
+  .card-main-body-flex { grid-template-columns: 1fr 1.3fr; gap: 16px; }
+  .kpi-luxury-strip { grid-template-columns: repeat(3, 1fr); }
+  .control-row-first { flex-direction: column; align-items: flex-start; }
+  .search-luxury-box { width: 100%; }
+}
+
+@keyframes pulseSync {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 213, 115, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+}
+
+// 🌟 CLASES ADICIONALES PARA EL MODAL DE DETALLE LUXURY DE SEPHORA STYLE
+.modal-luxury-toolbar {
+  --background: #FFFFFF;
+  --color: #1C191A;
+  border-bottom: 1px solid #FFF4F9;
+  padding: 8px;
+  ion-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+}
+
+.modal-luxury-body {
+  padding: 24px;
+  background: #FAFAFC;
+  overflow-y: auto;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-top-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid #FAD6E2;
+  margin-bottom: 20px;
+
+  .m-id { font-size: 15px; font-weight: 700; color: #1C191A; }
+  .m-status {
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 30px; text-transform: uppercase;
+    &.status-pendiente { background: #FFF9DB; color: #f59f00; }
+    &.status-preparacion { background: #E3F2FD; color: #1E88E5; }
+    &.status-camino { background: #F3E5F5; color: #8E24AA; }
+    &.status-recoger { background: #E0F2F1; color: #004D40; }
+    &.status-entregado { background: #E8F5E9; color: #2E7D32; }
+    &.status-cancelado { background: #FFF0F2; color: #ff4757; }
+  }
+}
+
+.modal-grid-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+
+  h3 { font-size: 13px; font-weight: 700; color: #A38591; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 10px; }
+}
+
+.info-card-data {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(#FAD6E2, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  p { font-size: 13px; color: #4A4346; margin: 0; }
+  strong { color: #1C191A; }
+
+  &.paid {
+    border-left: 3px solid #FF309A;
+  }
+}
+
+.m-total-price {
+  margin-top: 8px !important;
+  border-top: 1px dashed #FAD6E2;
+  padding-top: 8px;
+  font-size: 13px;
+  color: #1C191A !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  span { font-size: 16px; font-weight: 800; color: #FF309A; }
+}
+
+.modal-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #FFFFFF;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(#FAD6E2, 0.4);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.m-prod-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #FFF4F9;
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+
+  img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid #FFF4F9; }
+  
+  .m-prod-info {
+    flex: 1;
+    h4 { font-size: 13px; font-weight: 600; color: #1C191A; margin: 0; }
+    span { font-size: 11px; color: #A38591; strong { color: #FF309A; } }
+  }
+
+  .m-prod-pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    .m-qty { font-size: 11px; font-weight: 700; color: #1C191A; background: #FAFAFC; padding: 1px 6px; border-radius: 4px; }
+    .m-price { font-size: 12.5px; font-weight: 600; color: #4A4346; margin-top: 2px; }
+  }
+}
+
+.modal-footer-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+
+  .m-btn {
+    flex: 1; border: none; padding: 12px; border-radius: 30px; font-size: 12.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: 0.2s;
+    
+    &.print { background: #1C191A; color: #FFFFFF; &:hover { background: #000000; } }
+    &.chat { background: #25D366; color: #FFFFFF; &:hover { background: #20ba5a; } }
+  }
+}
+
+// Asegurar el ancho correcto en pantallas grandes
+.luxury-detail-modal {
+  --width: 760px;
+  --height: 520px;
+  --border-radius: 24px;
+}

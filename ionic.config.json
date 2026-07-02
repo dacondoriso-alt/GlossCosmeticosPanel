@@ -1,0 +1,7 @@
+{
+  "name": "panel-gloss-admin",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
